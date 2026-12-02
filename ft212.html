@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>F3</title><style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--pri:#1e3a8a;--ok:#059669;--okbg:#ecfdf5;--bad:#e11d48;--badbg:#fff1f2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f1f5f9;color:var(--ink);line-height:1.5;padding:14px}
+.shell{max-width:720px;margin:0 auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(15,23,42,.07)}
+.head{padding:16px 20px;border-bottom:1px solid var(--line);background:#f8fafc}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:1.15rem;font-weight:800}
+.pill{font-size:.72rem;font-weight:700;background:#dbeafe;color:var(--pri);padding:3px 10px;border-radius:99px}
+.meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:600;color:var(--mut);margin:10px 0 6px}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#1e3a8a,#2563eb);transition:width .25s}
+.body{padding:20px}
+.tag2{display:inline-block;font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;background:#eef2ff;color:#3730a3;border-radius:6px;padding:3px 9px}
+.label{font-size:.85rem;color:var(--mut);font-weight:600;margin:10px 0 8px}
+.prompt{font-size:1.15rem;font-weight:600;line-height:1.65;margin-bottom:16px}
+.gap{display:inline-block;min-width:90px;border-bottom:3px solid #2563eb;background:#eff6ff;border-radius:5px 5px 0 0;text-align:center;padding:0 8px;margin:0 2px;font-weight:800;color:var(--pri)}
+.gap.done{border-color:var(--ok);background:var(--okbg);color:#065f46}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+@media(max-width:520px){.opts.two{grid-template-columns:1fr}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:13px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-weight:600;cursor:pointer;color:var(--ink)}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.opt:hover:not(:disabled){border-color:#3b82f6;background:#f8fafc}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}.opt.wrong b{background:var(--bad);color:#fff}
+.opt.dim{opacity:.55}
+.tray{min-height:62px;border:2px dashed #cbd5e1;border-radius:12px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tray.good{border:2px solid var(--ok);background:var(--okbg)}.tray.bad{border:2px solid var(--bad);background:var(--badbg)}
+.ph{color:#94a3b8;font-size:.9rem}
+.end{font-weight:800;font-size:1.1rem}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{font:inherit;font-weight:700;padding:9px 14px;border-radius:10px;border:2px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.chip:hover:not(:disabled){border-color:#3b82f6}
+.chip.on{background:#eff6ff;border-color:#93c5fd;color:var(--pri)}
+.chip:disabled{cursor:default}
+.ctl{display:flex;gap:10px;justify-content:flex-end}
+.fb{margin-top:18px;border-radius:12px;padding:14px 16px;border:1px solid}
+.fb.ok{background:#f0fdf4;border-color:#a7f3d0}.fb.no{background:#fff1f2;border-color:#fecdd3}
+.fbh{font-weight:800;margin-bottom:6px}.fb.ok .fbh{color:#065f46}.fb.no .fbh{color:#9f1239}
+.fb-line{display:flex;gap:10px;align-items:baseline;margin-top:6px;font-size:.93rem}
+.tag{flex:none;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:#e2e8f0;color:#334155}
+.tag.ok{background:#d1fae5;color:#065f46}.tag.no{background:#ffe4e6;color:#9f1239}
+mark{background:#bbf7d0;color:#064e3b;border-radius:3px;padding:0 3px;font-weight:700}
+del{background:#fecdd3;color:#881337;border-radius:3px;padding:0 3px}
+.foot{display:flex;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line);background:#f8fafc}
+.nb{font:inherit;font-weight:700;padding:10px 18px;border-radius:10px;border:1px solid #cbd5e1;background:#fff;cursor:pointer;color:#334155}
+.nb.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.nb:disabled{opacity:.4;cursor:not-allowed}
+.res{padding:26px 20px;text-align:center;border-bottom:1px solid var(--line)}
+.res.pass{background:#ecfdf5}.res.keep{background:#eff6ff}
+.score{font-size:2.6rem;font-weight:900;line-height:1.2}
+.ctl2{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.list{padding:6px 20px 20px}
+.perfect{text-align:center;color:var(--ok);font-weight:700;padding:18px}
+.miss{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:12px;padding:12px 14px;margin:10px 0}
+.mh{font-size:.72rem;font-weight:800;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.clue{font-size:.9rem;color:#334155;background:#f1f5f9;border-radius:8px;padding:6px 10px;margin:-6px 0 14px;display:inline-block}
+.hint{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;color:var(--mut);white-space:pre-wrap;margin-bottom:8px}
+input#ans,textarea#ans{width:100%;font:inherit;font-size:1.05rem;padding:11px 13px;border:2px solid #cbd5e1;border-radius:12px;margin-bottom:12px;color:var(--ink);resize:vertical}
+#ans:focus{outline:none;border-color:#2563eb}
+.nudge{color:#b45309;font-weight:700;font-size:.88rem;margin:-4px 0 10px}
+.chip.right{border-color:var(--ok);background:var(--okbg)}.chip.wrong{border-color:var(--bad);background:var(--badbg)}
+.chip.picked{border-color:#2563eb;background:#dbeafe}
+.match{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:10px;margin-bottom:12px}
+.match>div{display:flex;flex-direction:column;gap:8px}
+.match .chip{text-align:left;overflow-wrap:anywhere}.match .def{font-weight:500;font-size:.88rem}
+.match i{display:inline-block;font-style:normal;font-size:.72rem;font-weight:800;background:var(--pri);color:#fff;border-radius:5px;padding:0 6px;margin-right:7px}
+.nb.small{margin-top:10px;font-size:.8rem;padding:6px 12px}
+</style></head><body><div class="shell"><div id="quiz" class="card"></div></div><script>(function quizEngine(D){
+  var root = document.getElementById('quiz');
+  var LET = ['A', 'B', 'C', 'D'];
+  var st;
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function shuffled(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function clean(s){
+    s = String(s).toLowerCase().replace(/[\u2018\u2019]/g, "'");
+    s = s.replace(/\bcan't\b/g, 'cannot').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/\bi'm\b/g, 'i am').replace(/'re\b/g, ' are').replace(/'ve\b/g, ' have').replace(/'ll\b/g, ' will').replace(/\bcan not\b/g, 'cannot');
+    return s.replace(/[.,!?;:"]/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function distance(a, b){
+    var p = [], i, j, c, t;
+    for (j = 0; j <= b.length; j++) p[j] = j;
+    for (i = 1; i <= a.length; i++) { c = p[0]; p[0] = i; for (j = 1; j <= b.length; j++) { t = p[j]; p[j] = Math.min(p[j] + 1, p[j - 1] + 1, c + (a[i - 1] === b[j - 1] ? 0 : 1)); c = t; } }
+    return p[b.length];
+  }
+  function allIds(){ var a = []; for (var i = 0; i < D.questions.length; i++) a.push(i); return a; }
+  // answer options are re-shuffled on every new attempt
+  function start(ids, practice){
+    var perm = {};
+    ids.forEach(function(id){ var q = D.questions[id]; if (q.kind === 'choice') perm[id] = practice === undefined ? q.options.map(function(_, i){ return i; }) : shuffled(q.options.map(function(_, i){ return i; })); });
+    st = { ids: ids, pos: 0, res: {}, build: {}, text: {}, pairs: {}, sel: null, nudge: {}, done: false, practice: !!practice, perm: perm }; render();
+  }
+
+  function promptHtml(q, r){
+    var h = '';
+    if (q.prompt) {
+      var s = esc(q.prompt);
+      if (q.cloze) s = s.replace(/_{3,}/, r ? '<span class="gap done">' + esc(q.kind === 'type' ? q.accept[0] : q.options[q.answer]) + '</span>' : '<span class="gap">&nbsp;</span>');
+      h += '<p class="prompt">' + s + '</p>';
+    }
+    if (q.clue) h += '<p class="clue">Meaning: ' + esc(q.clue) + '</p>';
+    return h;
+  }
+  var V = {
+    choice: function(q, id, r){
+      var two = q.options.every(function(o){ return o.length <= 24; });
+      var o = st.perm[id].map(function(i, pos){
+        var c = 'opt', m = LET[pos];
+        if (r) { if (i === q.answer) { c += ' right'; m = '\u2713'; } else if (i === r.sel) { c += ' wrong'; m = '\u2715'; } else c += ' dim'; }
+        return '<button class="' + c + '" data-act="opt" data-i="' + i + '"' + (r ? ' disabled' : '') + '><b>' + m + '</b><span>' + esc(q.options[i]) + '</span></button>';
+      }).join('');
+      return promptHtml(q, r) + '<div class="opts' + (two ? ' two' : '') + '">' + o + '</div>';
+    },
+    order: function(q, id, r){
+      var b = st.build[id] || [];
+      var placed = b.map(function(ti){ return '<button class="chip on" data-act="unplace" data-i="' + ti + '"' + (r ? ' disabled' : '') + '>' + esc(q.tokens[ti]) + '</button>'; }).join('');
+      var rest = q.tokens.map(function(t, i){ return b.indexOf(i) < 0 ? '<button class="chip" data-act="place" data-i="' + i + '">' + esc(t) + '</button>' : ''; }).join('');
+      var h = '<div class="tray' + (r ? (r.ok ? ' good' : ' bad') : '') + '">' + (placed || '<span class="ph">Tap the words below in order</span>') + (placed && q.end ? '<span class="end">' + esc(q.end) + '</span>' : '') + '</div>';
+      if (!r) h += '<div class="bank">' + rest + '</div><div class="ctl"><button class="nb" data-act="clear"' + (b.length ? '' : ' disabled') + '>Clear</button><button class="nb pri" data-act="check"' + (b.length === q.tokens.length ? '' : ' disabled') + '>Check</button></div>';
+      return h;
+    },
+    type: function(q, id, r){
+      var h = promptHtml(q, r);
+      if (q.hint && !r) h += '<p class="hint">' + esc(q.hint) + '</p>';
+      var val = st.text[id] != null ? st.text[id] : (q.long ? q.prompt : '');
+      var attrs = ' id="ans" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Your answer"' + (r ? ' disabled' : '');
+      h += q.long ? '<textarea rows="2"' + attrs + '>' + esc(val) + '</textarea>' : '<input type="text" value="' + esc(val) + '"' + attrs + '>';
+      if (st.nudge[id] && !r) h += '<p class="nudge">' + esc(st.nudge[id]) + '</p>';
+      if (!r) h += '<div class="ctl"><button class="nb" data-act="giveup">I don\u2019t know</button><button class="nb pri" data-act="check">Check</button></div>';
+      return h;
+    },
+    spot: function(q, id, r){
+      return '<div class="bank spot">' + q.tokens.map(function(t, i){
+        var c = 'chip';
+        if (r) { if (q.bad.indexOf(i) >= 0) c += ' right'; else if (i === r.sel) c += ' wrong'; }
+        return '<button class="' + c + '" data-act="spot" data-i="' + i + '"' + (r ? ' disabled' : '') + '>' + esc(t) + '</button>';
+      }).join('') + '</div>';
+    },
+    match: function(q, id, r){
+      var p = st.pairs[id] || {};
+      var num = function(l){ return '<i>' + (l + 1) + '</i>'; };
+      var left = q.left.map(function(t, l){
+        var c = 'chip' + (st.sel === l && !r ? ' picked' : (p[l] != null ? ' on' : ''));
+        if (r) c = 'chip ' + (p[l] === l ? 'right' : 'wrong');
+        return '<button class="' + c + '" data-act="left" data-i="' + l + '"' + (r ? ' disabled' : '') + '>' + num(l) + esc(t) + '</button>';
+      }).join('');
+      var right = q.order.map(function(k){
+        var owner = null; for (var l in p) if (p[l] === k) owner = +l;
+        return '<button class="chip def' + (owner != null ? ' on' : '') + '" data-act="right" data-i="' + k + '"' + (r ? ' disabled' : '') + '>' + (owner != null ? num(owner) : '') + esc(q.right[k]) + '</button>';
+      }).join('');
+      var h = '<div class="match"><div>' + left + '</div><div>' + right + '</div></div>';
+      if (!r) h += '<div class="ctl"><button class="nb" data-act="clear">Clear</button><button class="nb pri" data-act="check"' + (Object.keys(p).length === q.left.length ? '' : ' disabled') + '>Check</button></div>';
+      return h;
+    }
+  };
+
+  function render(){
+    if (st.done) { results(); return; }
+    var id = st.ids[st.pos], q = D.questions[id], r = st.res[id], total = st.ids.length;
+    var h = '<div class="head"><div class="row"><h1>' + esc(D.title) + '</h1>' + (st.practice ? '<span class="pill">Practice round</span>' : '') + '</div>'
+      + '<div class="meta"><span>Question ' + (st.pos + 1) + ' of ' + total + '</span><span>' + Object.keys(st.res).length + ' answered</span></div>'
+      + '<div class="bar"><i style="width:' + Math.round((st.pos + (r ? 1 : 0)) / total * 100) + '%"></i></div></div>';
+    h += '<div class="body"><span class="tag2">' + esc(q.tag) + '</span><p class="label">' + esc(q.label) + '</p>' + V[q.kind](q, id, r);
+    if (r) h += '<div class="fb ' + (r.ok ? 'ok' : 'no') + '"><div class="fbh">' + (r.ok ? '\u2713 Correct!' : '\u2715 Not quite') + '</div>'
+      + (!r.ok && q.kind === 'type' && r.given ? '<div class="fb-line"><span class="tag no">You wrote</span><span>' + esc(r.given) + '</span></div>' : '') + q.detail
+      + (!r.ok && q.self ? '<button class="nb small" data-act="override">My version is also correct</button>' : '') + '</div>';
+    h += '</div><div class="foot"><button class="nb" data-act="prev"' + (st.pos === 0 ? ' disabled' : '') + '>\u2190 Back</button>'
+      + '<button class="nb pri" data-act="next"' + (r ? '' : ' disabled') + '>' + (st.pos === total - 1 ? 'See results' : 'Next \u2192') + '</button></div>';
+    root.innerHTML = h;
+    var inp = document.getElementById('ans');
+    if (inp && !r) { inp.addEventListener('input', function(){ st.text[id] = inp.value; }); if (st.nudge[id]) inp.focus(); }
+  }
+
+  function check(){
+    var id = st.ids[st.pos], q = D.questions[id];
+    if (st.res[id]) return;
+    if (q.kind === 'order') {
+      var b = st.build[id] || []; if (b.length !== q.tokens.length) return;
+      var given = b.map(function(k){ return q.tokens[k]; }).join(' ');
+      st.res[id] = { ok: q.accept.map(clean).indexOf(clean(given)) >= 0, given: given + q.end };
+    } else if (q.kind === 'match') {
+      var p = st.pairs[id] || {}; if (Object.keys(p).length !== q.left.length) return;
+      var n = q.left.filter(function(_, l){ return p[l] === l; }).length;
+      st.res[id] = { ok: n === q.left.length, given: n + ' of ' + q.left.length + ' pairs correct' };
+    } else if (q.kind === 'type') {
+      var el = document.getElementById('ans'), val = el ? el.value.trim() : '';
+      if (!val) return;
+      var c = clean(val), acc = q.accept.map(clean), ok = acc.indexOf(c) >= 0;
+      // one second chance for a small spelling slip
+      if (!ok && !q.long && !st.nudge[id] && acc.some(function(a){ return a.length > 3 && distance(a, c) === 1; })) { st.nudge[id] = 'Very close \u2013 check your spelling and try once more.'; st.text[id] = val; render(); return; }
+      st.res[id] = { ok: ok, given: val };
+    } else return;
+    render();
+  }
+
+  root.addEventListener('click', function(e){
+    var el = e.target.closest('[data-act]');
+    if (!el || el.disabled || !st) return;
+    var a = el.getAttribute('data-act'), i = parseInt(el.getAttribute('data-i'), 10);
+    var id = st.ids[st.pos], q = D.questions[id];
+    if (a === 'opt') { if (st.res[id]) return; st.res[id] = { ok: i === q.answer, sel: i, given: q.options[i] }; }
+    else if (a === 'spot') { if (st.res[id]) return; st.res[id] = { ok: q.bad.indexOf(i) >= 0, sel: i, given: q.tokens[i] }; }
+    else if (a === 'place') { (st.build[id] = st.build[id] || []).push(i); }
+    else if (a === 'unplace') { st.build[id] = (st.build[id] || []).filter(function(x){ return x !== i; }); }
+    else if (a === 'left') { st.sel = i; var p0 = st.pairs[id] = st.pairs[id] || {}; delete p0[i]; }
+    else if (a === 'right') {
+      var p = st.pairs[id] = st.pairs[id] || {};
+      for (var l in p) if (p[l] === i) delete p[l];
+      var s = st.sel; if (s == null) for (var k = 0; k < q.left.length; k++) if (p[k] == null) { s = k; break; }
+      if (s != null) p[s] = i;
+      st.sel = null;
+    }
+    else if (a === 'clear') { st.build[id] = []; st.pairs[id] = {}; st.sel = null; }
+    else if (a === 'check') { check(); return; }
+    else if (a === 'giveup') { st.res[id] = { ok: false, given: '' }; }
+    else if (a === 'override') { st.res[id].ok = true; }
+    else if (a === 'next') { if (!st.res[id]) return; st.sel = null; if (st.pos < st.ids.length - 1) st.pos++; else st.done = true; }
+    else if (a === 'prev') { if (st.pos > 0) st.pos--; st.sel = null; }
+    else if (a === 'retry') { start(shuffled(st.ids.filter(function(k){ return !(st.res[k] && st.res[k].ok); })), true); return; }
+    else if (a === 'retake') { start(shuffled(allIds()), false); return; }
+    render();
+  });
+
+  document.addEventListener('keydown', function(e){
+    if (!st || st.done || e.ctrlKey || e.metaKey || e.altKey) return;
+    var id = st.ids[st.pos], q = D.questions[id], r = st.res[id], tag = e.target && e.target.tagName;
+    if (e.key === 'Enter' && tag !== 'BUTTON') {
+      e.preventDefault();
+      if (r) { if (st.pos < st.ids.length - 1) st.pos++; else st.done = true; render(); } else check();
+    } else if (q.kind === 'choice' && !r && tag !== 'INPUT' && tag !== 'TEXTAREA') {
+      var k = '1234'.indexOf(e.key);
+      if (k < 0) k = 'abcd'.indexOf(e.key.toLowerCase());
+      if (k >= 0 && k < q.options.length && e.key.length === 1) { var i = st.perm[id][k]; st.res[id] = { ok: i === q.answer, sel: i, given: q.options[i] }; render(); }
+    }
+  });
+
+  function results(){
+    var total = st.ids.length, good = 0, bad = [];
+    st.ids.forEach(function(id){ if (st.res[id] && st.res[id].ok) good++; else bad.push(id); });
+    var pct = Math.round(good / total * 100), pass = pct >= D.pass;
+    var h = '<div class="res ' + (pass ? 'pass' : 'keep') + '"><h1>' + esc(D.title) + (st.practice ? ' \u2013 practice' : '') + '</h1>'
+      + '<div class="score">' + pct + '%</div><p><b>' + good + ' out of ' + total + '</b>' + (st.practice ? '' : ' &middot; pass mark ' + D.pass + '% &middot; ' + (pass ? 'Passed \u2605' : 'Keep practising')) + '</p>'
+      + '<div class="ctl2">' + (bad.length ? '<button class="nb pri" data-act="retry">Practise the ' + bad.length + ' missed</button>' : '') + '<button class="nb" data-act="retake">Start again</button></div></div><div class="list">';
+    if (!bad.length) h += '<p class="perfect">Perfect \u2014 no mistakes!</p>';
+    else h += '<p class="label">Review of missed questions</p>' + bad.map(function(id){
+      var q = D.questions[id], r = st.res[id] || {};
+      var what = q.kind === 'spot' ? q.tokens.join(' ') : (q.prompt || q.label);
+      return '<div class="miss"><div class="mh">' + esc(q.tag) + '</div><p>' + esc(what) + '</p><div class="fb-line"><span class="tag no">Your answer</span><span>' + esc(r.given || '\u2014') + '</span></div>' + q.detail + '</div>';
+    }).join('');
+    root.innerHTML = h + '</div>';
+  }
+
+  start(allIds());
+})({"title":"F3","pass":70,"questions":[{"kind":"choice","label":"Which word completes the expression?","prompt":"wait _____ a bus","cloze":true,"tag":"Collocation","clue":"","detail":"\u003cdiv class=\"fb-line\"\u003e\u003cspan class=\"tag ok\"\u003eAnswer\u003c/span\u003e\u003cspan\u003e\u003cb\u003ewait for a bus\u003c/b\u003e\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"fb-line\"\u003e\u003cspan class=\"tag info\"\u003eWhy\u003c/span\u003e\u003cspan\u003eLearn them together: \u0026quot;wait for\u0026quot;.\u003c/span\u003e\u003c/div\u003e","sum":"wait _____ a bus","options":["to","of","for"],"answer":2,"src":9},{"kind":"type","tag":"Recall","label":"Type the word or phrase that means this.","prompt":"an amount taken off the usual price","hint":"d_______","accept":["discount","to discount"],"detail":"\u003cdiv class=\"fb-line\"\u003e\u003cspan class=\"tag ok\"\u003eAnswer\u003c/span\u003e\u003cspan\u003e\u003cb\u003ediscount\u003c/b\u003e \u0026mdash; an amount taken off the usual price\u003c/span\u003e\u003c/div\u003e","sum":"Type: discount","src":5},{"kind":"choice","label":"Which word completes the expression?","prompt":"enjoy _____ (something)","cloze":true,"tag":"Collocation","clue":"","detail":"\u003cdiv class=\"fb-line\"\u003e\u003cspan class=\"tag ok\"\u003eAnswer\u003c/span\u003e\u003cspan\u003e\u003cb\u003eenjoy doing (something)\u003c/b\u003e\u003c/span\u003e\u003c/div\u003e\u003cdiv class=\"fb-line\"\u003e\u003cspan class=\"tag info\"\u003eWhy\u003c/span\u003e\u003cspan\u003e\u0026quot;enjoy\u0026quot; is followed by the -ing form.\u003c/span\u003e\u003c/div\u003e","sum":"enjoy _____ (something)","options":["doing","did","to do","do"],"answer":0,"src":11}]});</script></body></html>

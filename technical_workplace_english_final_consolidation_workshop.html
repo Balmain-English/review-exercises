@@ -1,0 +1,2535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technical &amp; Workplace English: Final Consolidation Workshop</title>
+  <style>
+    :root {
+      --slate-900: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-300: #cbd5e1;
+      --slate-200: #e2e8f0;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+      --teal-700: #0f766e;
+      --teal-600: #0d9488;
+      --teal-500: #14b8a6;
+      --teal-100: #ccfbf1;
+      --teal-50: #f0fdfa;
+      --emerald-600: #059669;
+      --emerald-100: #d1fae5;
+      --emerald-50: #ecfdf5;
+      --rose-600: #e11d48;
+      --rose-100: #ffe4e6;
+      --rose-50: #fff1f2;
+      --amber-600: #d97706;
+      --amber-50: #fffbeb;
+      --card: #ffffff;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.1);
+      --radius: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.55;
+    }
+
+    body {
+      padding-bottom: 4rem;
+    }
+
+    /* Sticky Top Dashboard */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.25);
+      border-bottom: 3px solid var(--teal-500);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: var(--teal-600);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.74rem;
+      letter-spacing: 0.06em;
+      padding: 0.32rem 0.65rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .quiz-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .quiz-subtitle {
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+
+    .controls-cluster {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stat-pill .val {
+      color: #5eead4;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hdr-btn {
+      padding: 0.36rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .hdr-btn.active {
+      background: var(--teal-600);
+      border-color: var(--teal-500);
+      color: #ffffff;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.65rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--teal-500), #2dd4bf, var(--emerald-600));
+      transition: width 0.35s ease;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-top: 0.6rem;
+      scrollbar-width: none;
+    }
+
+    .nav-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-pill {
+      text-decoration: none;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s;
+    }
+
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1080px;
+      margin: 1.5rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    /* Optional Participant / Group & Date Banner */
+    .meta-bar {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      padding: 1rem 1.35rem;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .meta-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .meta-field label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-500);
+    }
+
+    .meta-input {
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      color: var(--slate-800);
+      background: var(--slate-50);
+    }
+
+    .meta-input:focus {
+      outline: 2px solid var(--teal-500);
+      background: #ffffff;
+    }
+
+    /* Global Answer Key Panel */
+    .answer-key-drawer {
+      display: none;
+      background: var(--teal-50);
+      border: 1.5px solid var(--teal-500);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .answer-key-drawer.open {
+      display: block;
+    }
+
+    .ak-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ak-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--slate-700);
+    }
+
+    .ak-block {
+      background: #ffffff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .ak-block h4 {
+      color: var(--slate-900);
+      margin-bottom: 0.35rem;
+      font-size: 0.86rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--card);
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      scroll-margin-top: 135px;
+    }
+
+    .section-header {
+      background: var(--slate-100);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 1.05rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .part-tag {
+      background: var(--slate-800);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.65rem;
+      border-radius: 6px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .time-tag {
+      background: var(--teal-100);
+      color: var(--teal-700);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+
+    .section-score-badge {
+      background: #ffffff;
+      border: 1px solid var(--slate-300);
+      color: var(--slate-800);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .section-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .sub-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 0.3rem;
+    }
+
+    .sub-desc {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-bottom: 1rem;
+    }
+
+    /* Part 1A Matching Grid */
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: minmax(175px, 230px) 1fr;
+      gap: 0.85rem;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      background: #ffffff;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .match-row.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .match-row.incorrect {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .match-term {
+      font-weight: 700;
+      color: var(--slate-900);
+      font-size: 0.95rem;
+    }
+
+    .match-control {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    select.styled-select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-300);
+      background: #ffffff;
+      color: var(--slate-800);
+      font-size: 0.9rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    select.styled-select:focus {
+      outline: 2px solid var(--teal-500);
+      border-color: var(--teal-500);
+    }
+
+    select.styled-select:disabled {
+      cursor: default;
+      opacity: 0.95;
+      font-weight: 600;
+    }
+
+    .inline-msg {
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .inline-msg.show {
+      display: block;
+    }
+
+    .inline-msg.ok {
+      color: var(--emerald-600);
+    }
+
+    .inline-msg.err {
+      color: var(--rose-600);
+    }
+
+    /* Part 1B Word Bank & Gap Fill */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding: 0.9rem 1rem;
+      background: var(--slate-100);
+      border: 1px dashed var(--slate-300);
+      border-radius: var(--radius-sm);
+      margin-bottom: 1rem;
+    }
+
+    .word-chip {
+      background: #ffffff;
+      border: 1.5px solid var(--teal-700);
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+      font-family: inherit;
+    }
+
+    .word-chip:hover:not(.used) {
+      background: var(--teal-700);
+      color: #ffffff;
+    }
+
+    .word-chip.selected {
+      background: var(--teal-600);
+      border-color: var(--teal-600);
+      color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.25);
+    }
+
+    .word-chip.used {
+      opacity: 0.42;
+      text-decoration: line-through;
+      cursor: default;
+      border-color: var(--slate-300);
+      color: var(--slate-500);
+    }
+
+    .gap-item {
+      padding: 0.85rem 1rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.65rem;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+
+    .gap-item.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .gap-item.incorrect {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .gap-select {
+      display: inline-block;
+      padding: 0.3rem 0.6rem;
+      margin: 0 0.25rem;
+      border-radius: 6px;
+      border: 1.5px solid var(--teal-500);
+      background: var(--teal-50);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--slate-900);
+      cursor: pointer;
+    }
+
+    .gap-select:disabled {
+      border-color: var(--emerald-600);
+      background: #ffffff;
+      color: var(--emerald-600);
+      cursor: default;
+    }
+
+    /* Part 2 MCQ Cards */
+    .mcq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mcq-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      background: #ffffff;
+    }
+
+    .mcq-prompt {
+      font-weight: 600;
+      font-size: 0.96rem;
+      margin-bottom: 0.75rem;
+      color: var(--slate-900);
+    }
+
+    .mcq-num {
+      display: inline-block;
+      background: var(--slate-800);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.12rem 0.5rem;
+      border-radius: 4px;
+      margin-right: 0.45rem;
+    }
+
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.6rem;
+    }
+
+    .mcq-btn {
+      text-align: left;
+      padding: 0.65rem 0.9rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      background: var(--slate-50);
+      color: var(--slate-800);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .mcq-btn:hover:not(:disabled) {
+      border-color: var(--teal-600);
+      background: var(--teal-50);
+    }
+
+    .mcq-btn:disabled {
+      cursor: default;
+    }
+
+    .mcq-btn.chosen-correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: #065f46;
+    }
+
+    .mcq-btn.chosen-wrong {
+      background: var(--rose-50);
+      border-color: var(--rose-600);
+      color: #9f1239;
+    }
+
+    .mcq-btn.reveal-correct {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+      color: #065f46;
+    }
+
+    .feedback-banner {
+      margin-top: 0.7rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--emerald-50);
+      border-left: 4px solid var(--emerald-600);
+      color: #065f46;
+    }
+
+    .feedback-banner.err {
+      background: var(--rose-50);
+      border-left: 4px solid var(--rose-600);
+      color: #9f1239;
+    }
+
+    /* Part 3 Text Input Exercises */
+    .transform-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+      margin-bottom: 0.85rem;
+      background: #ffffff;
+    }
+
+    .active-source {
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      margin-bottom: 0.45rem;
+    }
+
+    .active-source strong {
+      color: var(--slate-900);
+    }
+
+    .prompt-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--slate-900);
+    }
+
+    .text-input {
+      flex: 1 1 280px;
+      min-width: 220px;
+      padding: 0.52rem 0.75rem;
+      border: 1.5px solid var(--slate-300);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--slate-800);
+    }
+
+    .text-input:focus {
+      outline: none;
+      border-color: var(--teal-600);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.15);
+    }
+
+    .text-input.ok {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .text-input.err {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.45rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--slate-800);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--slate-900);
+    }
+
+    .btn-teal {
+      background: var(--teal-600);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover:not(:disabled) {
+      background: var(--teal-700);
+    }
+
+    .btn-secondary {
+      background: var(--slate-100);
+      border-color: var(--slate-300);
+      color: var(--slate-800);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--slate-200);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: default;
+    }
+
+    /* Audio & Self-Check Cards (Part 4) */
+    .audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--teal-50);
+      border: 1px solid var(--teal-500);
+      color: var(--teal-700);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+    }
+
+    .audio-btn:hover {
+      background: var(--teal-100);
+    }
+
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .num-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: all 0.2s;
+    }
+
+    .num-card.checked-ok {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .num-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .num-figure {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    .num-context {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+    }
+
+    .spoken-reveal {
+      display: none;
+      padding: 0.5rem 0.75rem;
+      background: var(--slate-100);
+      border-left: 3px solid var(--teal-600);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--teal-700);
+    }
+
+    .spoken-reveal.show {
+      display: block;
+    }
+
+    .pron-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .pron-card {
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      background: #ffffff;
+      transition: all 0.2s;
+    }
+
+    .pron-card.correct {
+      border-color: var(--emerald-600);
+      background: var(--emerald-50);
+    }
+
+    .pron-card.incorrect {
+      border-color: var(--rose-600);
+      background: var(--rose-50);
+    }
+
+    .pron-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .pron-word {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--slate-900);
+    }
+
+    /* Part 5 Group Speaking Debrief */
+    .prompt-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .prompt-card {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-top: 4px solid var(--teal-600);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+    }
+
+    .prompt-card h4 {
+      color: var(--slate-900);
+      font-size: 0.96rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .prompt-card p {
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .timer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--slate-900);
+      color: #ffffff;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .timer-display {
+      font-size: 1.8rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #5eead4;
+      letter-spacing: 0.04em;
+    }
+
+    .scratchpad {
+      width: 100%;
+      min-height: 85px;
+      padding: 0.75rem;
+      border: 1px solid var(--slate-300);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .check-row:hover {
+      background: var(--slate-50);
+    }
+
+    .check-row.checked {
+      background: var(--emerald-50);
+      border-color: var(--emerald-600);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.15rem;
+      accent-color: var(--emerald-600);
+      cursor: pointer;
+    }
+
+    /* Final Summary Card */
+    .summary-card {
+      background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-800) 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 2rem 1.75rem;
+      box-shadow: var(--shadow-md);
+      scroll-margin-top: 135px;
+    }
+
+    .summary-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .big-score {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: #5eead4;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .level-badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.2);
+      border: 1px solid var(--teal-500);
+      color: #99f6e4;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+    }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .bd-item {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 0.9rem;
+    }
+
+    .bd-label {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      margin-bottom: 0.25rem;
+    }
+
+    .bd-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bd-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 999px;
+      margin-top: 0.45rem;
+      overflow: hidden;
+    }
+
+    .bd-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--teal-500);
+      transition: width 0.35s ease;
+    }
+
+    .workshop-advice {
+      background: rgba(255, 255, 255, 0.08);
+      border-left: 4px solid var(--teal-500);
+      padding: 0.95rem 1.1rem;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      margin-bottom: 1.5rem;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    /* Custom Modal for Reset Confirmation */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      border-radius: var(--radius);
+      max-width: 420px;
+      width: 100%;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .modal-box h3 {
+      color: var(--slate-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-box p {
+      color: var(--slate-600);
+      font-size: 0.92rem;
+      margin-bottom: 1.25rem;
+    }
+
+    @media (max-width: 680px) {
+      .match-row {
+        grid-template-columns: 1fr;
+        gap: 0.45rem;
+      }
+      .quiz-title {
+        font-size: 0.96rem;
+      }
+      .section-body {
+        padding: 1.1rem;
+      }
+    }
+
+    @media print {
+      .sticky-header, .nav-pills, .btn-group, .summary-actions, .audio-btn, .answer-key-drawer {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .section-card, .summary-card, .meta-bar {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Top Progress & Score Bar -->
+  <header class="sticky-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand-block">
+          <span class="brand-badge">Workshop • B1</span>
+          <div>
+            <div class="quiz-title">Technical &amp; Workplace English: Final Consolidation Workshop</div>
+            <div class="quiz-subtitle">45-Minute Interactive Review &bull; Vocabulary, Grammar, Technical English &amp; Speaking</div>
+          </div>
+        </div>
+        <div class="controls-cluster">
+          <div class="stat-pill">Points: <span class="val" id="hdr-score">0 / 53</span></div>
+          <div class="stat-pill">Score: <span class="val" id="hdr-pct">0%</span></div>
+          <button type="button" class="hdr-btn" id="toggle-ak-btn">Group Review / Answer Key</button>
+          <button type="button" class="hdr-btn" onclick="window.print()">Print Summary</button>
+          <button type="button" class="hdr-btn" id="open-reset-modal">Reset Quiz</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="hdr-progress"></div>
+      </div>
+
+      <nav class="nav-pills" aria-label="Workshop Sections">
+        <a href="#part1" class="nav-pill">Part 1: Vocabulary (13)</a>
+        <a href="#part2" class="nav-pill">Part 2: Grammar (10)</a>
+        <a href="#part3" class="nav-pill">Part 3: Passive &amp; Uses (10)</a>
+        <a href="#part4" class="nav-pill">Part 4: Numbers &amp; Pronunciation (15)</a>
+        <a href="#part5" class="nav-pill">Part 5: Group Speaking (5)</a>
+        <a href="#summary" class="nav-pill">Summary</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Optional Blank Participant / Group & Date Fields -->
+    <section class="meta-bar" aria-label="Session Details">
+      <div class="meta-field">
+        <label for="participant-input">Participant / Group (Optional)</label>
+        <input type="text" id="participant-input" class="meta-input" placeholder="Enter name or group ID before printing..." />
+      </div>
+      <div class="meta-field">
+        <label for="date-input">Date (Optional)</label>
+        <input type="text" id="date-input" class="meta-input" placeholder="Enter session date..." />
+      </div>
+    </section>
+
+    <!-- Collapsible Group Review / Answer Key Drawer -->
+    <section id="answer-key-drawer" class="answer-key-drawer" aria-label="Group Review Answer Key">
+      <div class="ak-title">
+        <span>Group Review &amp; Facilitator Answer Key</span>
+        <button type="button" class="btn btn-secondary" id="close-ak-btn">Hide Key</button>
+      </div>
+      <div class="ak-grid">
+        <div class="ak-block">
+          <h4>Part 1: Vocabulary (13 pts)</h4>
+          <p><strong>1A:</strong> 1. Stocktaking &rarr; Counting/recording goods; 2. Downtime &rarr; Machine/line not working; 3. Takeover bid &rarr; Offer to buy control; 4. Bring forward &rarr; Move deadline earlier; 5. Static display &rarr; Stationary at trade fair; 6. Fulfill a contract &rarr; Meet all terms; 7. Postpone &rarr; Delay to later date; 8. Fine particles &rarr; Microscopic diesel pollution.</p>
+          <p style="margin-top:0.35rem;"><strong>1B:</strong> 1. upside-down &bull; 2. knock off &bull; 3. rostered day off &bull; 4. back-to-front &bull; 5. annual leave</p>
+        </div>
+        <div class="ak-block">
+          <h4>Part 2: Grammar (10 pts)</h4>
+          <p>1. <strong>b</strong> (have you been working) &bull; 2. <strong>a</strong> (since / for) &bull; 3. <strong>b</strong> (twice as fast as) &bull; 4. <strong>b</strong> (less / a lot of) &bull; 5. <strong>a</strong> (some) &bull; 6. <strong>b</strong> (takes / lasts) &bull; 7. <strong>a</strong> (had better) &bull; 8. <strong>b</strong> (Would you mind) &bull; 9. <strong>a</strong> (have it done) &bull; 10. <strong>b</strong> (Can I suggest)</p>
+        </div>
+        <div class="ak-block">
+          <h4>Part 3: Passive &amp; Uses (10 pts)</h4>
+          <p><strong>3A:</strong> 1. is welded (by robots) on the assembly line &bull; 2. is poured into the system before testing the engine &bull; 3. are carried around the plant (by overhead conveyors) &bull; 4. are the hydraulic struts inspected &bull; 5. are the spare drive shafts stored &bull; 6. the water sealing tested yesterday</p>
+          <p style="margin-top:0.35rem;"><strong>3B:</strong> Use <em>used to + infinitive</em> or <em>used for + -ing</em>.</p>
+        </div>
+        <div class="ak-block">
+          <h4>Part 4: Numbers &amp; Pronunciation (15 pts)</h4>
+          <p><strong>4A:</strong> seventeen hundred hours; one dollar twenty-five; the nineteen thirties; two and a half cubic metres; half a million kilometres; ten to the power of twelve.</p>
+          <p style="margin-top:0.35rem;"><strong>4B:</strong> islands (silent s), roughly (/ruff-lee/), diesel (/DEE-zel/), through (/threw/), ought (/ort/), maintenance (/MAIN-te-nens/), robots (/ROW-bots/), guides (/GAIDZ/), fluid (/FLEW-id/).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1: VOCABULARY & WORKPLACE COLLOCATIONS -->
+    <section id="part1" class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="part-tag">Part 1</span>
+          <h2 class="section-title">Vocabulary &amp; Workplace Collocations</h2>
+          <span class="time-tag">~8 mins</span>
+        </div>
+        <div class="section-score-badge" id="score-p1">0 / 13 pts</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 1A -->
+        <div>
+          <h3 class="sub-heading">1A. Term &amp; Definition Matching (8 points)</h3>
+          <p class="sub-desc">Select the matching definition for each technical or business term, then click <strong>Check Part 1</strong> or verify immediately.</p>
+          <div class="match-list" id="p1a-container"></div>
+        </div>
+
+        <!-- 1B -->
+        <div>
+          <h3 class="sub-heading">1B. Sentence Completion (5 points)</h3>
+          <p class="sub-desc">Click a phrase from the word bank (or use the dropdown inside each sentence) to complete the workplace scenarios.</p>
+          <div class="word-bank" id="word-bank"></div>
+          <div id="p1b-container"></div>
+        </div>
+
+        <div class="btn-group" style="margin-top:0;">
+          <button type="button" class="btn btn-teal" id="check-p1-btn">Check Part 1</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2: GRAMMAR CONSOLIDATION -->
+    <section id="part2" class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="part-tag">Part 2</span>
+          <h2 class="section-title">Grammar Consolidation — Workplace &amp; Project Scenarios</h2>
+          <span class="time-tag">~12 mins</span>
+        </div>
+        <div class="section-score-badge" id="score-p2">0 / 10 pts</div>
+      </div>
+
+      <div class="section-body">
+        <p class="sub-desc">Choose the best option to complete each workplace sentence. Instant feedback and grammar explanations appear on selection.</p>
+        <div class="mcq-list" id="p2-container"></div>
+      </div>
+    </section>
+
+    <!-- PART 3: TECHNICAL ENGLISH — PASSIVE VOICE & EQUIPMENT USES -->
+    <section id="part3" class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="part-tag">Part 3</span>
+          <h2 class="section-title">Technical English — Passive Voice &amp; Equipment Uses</h2>
+          <span class="time-tag">~10 mins</span>
+        </div>
+        <div class="section-score-badge" id="score-p3">0 / 10 pts</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 3A -->
+        <div>
+          <h3 class="sub-heading">3A. Active to Passive Transformation (6 points)</h3>
+          <p class="sub-desc">Rewrite each active statement or question in the passive voice. Optional agent phrases (<em>by robots</em>, <em>by overhead conveyors</em>) are accepted.</p>
+          <div id="p3a-container"></div>
+        </div>
+
+        <!-- 3B -->
+        <div>
+          <h3 class="sub-heading">3B. Describing Purpose &amp; Function (4 points)</h3>
+          <p class="sub-desc">Explain what each item is used for using either <strong>to + infinitive</strong> (e.g., <em>used to lift vehicles</em>) or <strong>for + -ing</strong> (e.g., <em>used for lifting vehicles</em>).</p>
+          <div id="p3b-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 4: NUMBERS & PRONUNCIATION CLINIC -->
+    <section id="part4" class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="part-tag">Part 4</span>
+          <h2 class="section-title">Numbers &amp; Pronunciation Clinic</h2>
+          <span class="time-tag">~7 mins</span>
+        </div>
+        <div class="section-score-badge" id="score-p4">0 / 15 pts</div>
+      </div>
+
+      <div class="section-body">
+        <!-- 4A -->
+        <div>
+          <h3 class="sub-heading">4A. Reading Technical Figures &amp; Units (6 points)</h3>
+          <p class="sub-desc">Say each figure aloud in your pair or group first. Then use <strong>Listen</strong> to check pronunciation, click <strong>Reveal Spoken Form</strong>, and mark <strong>I said it right</strong> to record your point.</p>
+          <div class="num-grid" id="p4a-container"></div>
+        </div>
+
+        <!-- 4B -->
+        <div>
+          <h3 class="sub-heading">4B. Pronunciation Matching (9 points)</h3>
+          <p class="sub-desc">Listen to each high-frequency technical word and match it to its phonetic or pronunciation tip.</p>
+          <div class="pron-grid" id="p4b-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 5: GROUP SPEAKING DEBRIEF -->
+    <section id="part5" class="section-card">
+      <div class="section-header">
+        <div class="section-title-group">
+          <span class="part-tag">Part 5</span>
+          <h2 class="section-title">Group Speaking Debrief — Trade Fair &amp; Operations Challenge</h2>
+          <span class="time-tag">~8 mins</span>
+        </div>
+        <div class="section-score-badge" id="score-p5">0 / 5 pts</div>
+      </div>
+
+      <div class="section-body">
+        <div class="prompt-cards-grid">
+          <div class="prompt-card">
+            <h4>1. Product Launch &amp; Features</h4>
+            <p>Present a new sustainable vehicle to a visiting group at a trade fair. Highlight at least <strong>two technical features</strong> (e.g., <em>Passenger Information Display, rubber water sealing, lower fuel consumption, fewer fine particles</em>) and explain their function using <strong>used to + verb</strong> or <strong>used for + -ing</strong>.</p>
+          </div>
+          <div class="prompt-card">
+            <h4>2. Comparing Models</h4>
+            <p>Compare the new electric or hybrid model with a traditional diesel model across four criteria: <strong>energy efficiency, noise levels, maintenance costs,</strong> and <strong>operating range</strong> (e.g., <em>twice as efficient as, significantly less noise</em>).</p>
+          </div>
+          <div class="prompt-card">
+            <h4>3. Handling an Operational Challenge</h4>
+            <p>A client wants to <strong>bring forward</strong> a delivery deadline while the facility is already on a <strong>tight schedule</strong>. Discuss root causes (e.g., <em>downtime, stocktaking, supplier delay</em>), propose actions using <strong>ought to / had better / Can I suggest...</strong>, and identify one task to outsource using <strong>have it done</strong>.</p>
+          </div>
+        </div>
+
+        <!-- Toggleable 5:00 / 8:00 Countdown Timer -->
+        <div class="timer-bar">
+          <div>
+            <div style="font-size:0.76rem; color:#94a3b8; text-transform:uppercase; font-weight:700;">Pair / Group Discussion Timer</div>
+            <div class="timer-display" id="timer-display">05:00</div>
+          </div>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="btn btn-secondary" id="timer-mode-5">5:00 Mode</button>
+            <button type="button" class="btn btn-secondary" id="timer-mode-8">8:00 Mode</button>
+            <button type="button" class="btn btn-teal" id="timer-start">Start</button>
+            <button type="button" class="btn btn-secondary" id="timer-pause">Pause</button>
+            <button type="button" class="btn btn-secondary" id="timer-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Optional Group Discussion Notes -->
+        <div>
+          <label for="speaking-notes" class="sub-heading" style="display:block; margin-bottom:0.4rem;">Group Key Vocabulary &amp; Discussion Notes (Optional)</label>
+          <textarea id="speaking-notes" class="scratchpad" placeholder="Note key phrases before speaking (e.g., PID -> used to display route info; twice as efficient as diesel; had better contact the supplier; have the calibration done)..."></textarea>
+        </div>
+
+        <!-- 5-Point Group Speaking Self-Assessment Checklist -->
+        <div>
+          <h3 class="sub-heading">Group Speaking Self-Assessment Checklist (1 point per criterion)</h3>
+          <p class="sub-desc">Tick each target language criterion once your pair or group has used it naturally during the debrief:</p>
+          <div class="checklist" id="p5-checklist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL SCORE SUMMARY CARD -->
+    <section id="summary" class="summary-card">
+      <div class="summary-top">
+        <div>
+          <div style="font-size:0.8rem; text-transform:uppercase; letter-spacing:0.06em; color:#94a3b8; font-weight:700;">Workshop Consolidation Summary</div>
+          <div class="big-score" id="sum-score">0 / 53 pts (0%)</div>
+        </div>
+        <div class="level-badge" id="sum-badge">CEFR B1 • Ready to Begin</div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-item">
+          <div class="bd-label">Part 1: Vocabulary</div>
+          <div class="bd-val" id="bd-p1">0 / 13</div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bar-p1"></div></div>
+        </div>
+        <div class="bd-item">
+          <div class="bd-label">Part 2: Grammar</div>
+          <div class="bd-val" id="bd-p2">0 / 10</div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bar-p2"></div></div>
+        </div>
+        <div class="bd-item">
+          <div class="bd-label">Part 3: Passive &amp; Uses</div>
+          <div class="bd-val" id="bd-p3">0 / 10</div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bar-p3"></div></div>
+        </div>
+        <div class="bd-item">
+          <div class="bd-label">Part 4: Numbers &amp; Audio</div>
+          <div class="bd-val" id="bd-p4">0 / 15</div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bar-p4"></div></div>
+        </div>
+        <div class="bd-item">
+          <div class="bd-label">Part 5: Group Speaking</div>
+          <div class="bd-val" id="bd-p5">0 / 5</div>
+          <div class="bd-bar"><div class="bd-bar-fill" id="bar-p5"></div></div>
+        </div>
+      </div>
+
+      <div class="workshop-advice" id="workshop-advice">
+        Complete the sections above to track live progress and generate a summary for your group or cohort.
+      </div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn btn-teal" onclick="window.print()">Print Summary</button>
+        <button type="button" class="btn btn-secondary" id="open-reset-modal-bottom">Reset Quiz for Next Group</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <h3>Reset Workshop Quiz?</h3>
+      <p>This will clear all answers, scores, session fields, and discussion notes so the next participant or group can start fresh.</p>
+      <div style="display:flex; justify-content:flex-end; gap:0.6rem;">
+        <button type="button" class="btn btn-secondary" id="cancel-reset">Cancel</button>
+        <button type="button" class="btn btn-teal" id="confirm-reset">Yes, Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       WORKSHOP CONTENT DATA (100% Neutral, Group & Future-Cohort Ready)
+       ========================================================================== */
+    const DATA = {
+      p1a: [
+        { id: "1", term: "1. Stocktaking", def: "Counting and recording all goods and parts in a warehouse or facility" },
+        { id: "2", term: "2. Downtime", def: "A period when a machine or production line is not working" },
+        { id: "3", term: "3. Takeover bid", def: "An offer by one company to buy control of another company" },
+        { id: "4", term: "4. Bring forward", def: "To move a deadline to an earlier date" },
+        { id: "5", term: "5. Static display", def: "A vehicle or machine shown stationary at a trade fair (not moving)" },
+        { id: "6", term: "6. Fulfill a contract", def: "To meet all the terms and requirements of an agreement" },
+        { id: "7", term: "7. Postpone", def: "To delay an event or delivery until a later date" },
+        { id: "8", term: "8. Fine particles", def: "Microscopic pollution emitted by diesel engines" }
+      ],
+      p1bWords: ["knock off", "back-to-front", "annual leave", "upside-down", "rostered day off"],
+      p1b: [
+        {
+          id: "g1",
+          before: "1. Look at that warning label on the gearbox—it was stuck on ",
+          after: "! You have to turn your head to read it.",
+          answer: "upside-down",
+          note: "'Upside-down' means inverted top-to-bottom."
+        },
+        {
+          id: "g2",
+          before: "2. We have been working flat out all day, so let’s ",
+          after: " at 17.00 and finish the rest tomorrow morning.",
+          answer: "knock off",
+          note: "'Knock off (work)' is a common workplace expression meaning to finish work for the day."
+        },
+        {
+          id: "g3",
+          before: "3. Next Friday is my ",
+          after: ", so I’m planning a relaxing long weekend away.",
+          answer: "rostered day off",
+          note: "A 'rostered day off' is a scheduled day off within a shift or work roster."
+        },
+        {
+          id: "g4",
+          before: "4. The access panel has been installed ",
+          after: "; the hinges are supposed to be on the left, not the right.",
+          answer: "back-to-front",
+          note: "'Back-to-front' means reversed horizontally (facing the wrong direction)."
+        },
+        {
+          id: "g5",
+          before: "5. Before booking two weeks of ",
+          after: " in August, please check the team holiday calendar.",
+          answer: "annual leave",
+          note: "'Annual leave' refers to paid holiday entitlement each year."
+        }
+      ],
+      p2: [
+        {
+          q: "How long ______________ on this project?",
+          options: ["do you work", "have you been working", "are you working"],
+          correct: 1,
+          explanation: "Use the Present Perfect Continuous ('have you been working') with 'How long...?' for an ongoing action that started in the past and continues now."
+        },
+        {
+          q: "I’ve been with the company ______________ 2015—so ______________ over ten years now.",
+          options: ["since / for", "for / since", "from / during"],
+          correct: 0,
+          explanation: "Use 'since' with a starting point in time (2015) and 'for' with a duration of time (over ten years)."
+        },
+        {
+          q: "With the new automated diagnostic tool, fault-finding is ______________ the old manual method.",
+          options: ["two times faster than", "twice as fast as", "twice faster as"],
+          correct: 1,
+          explanation: "Natural English uses 'twice as + adjective + as' ('twice as fast as') rather than 'two times faster than'."
+        },
+        {
+          q: "Because of the public holiday, there was much ______________ traffic on the motorway this morning, and we had ______________ work to catch up on.",
+          options: ["fewer / many", "less / a lot of", "less / many"],
+          correct: 1,
+          explanation: "Both 'traffic' and 'work' are uncountable nouns in English, so they take 'less' (not 'fewer') and 'a lot of' (not 'many')."
+        },
+        {
+          q: "The new electric vehicle produces zero tailpipe emissions, though battery manufacturing still generates ______________ waste.",
+          options: ["some", "a", "many"],
+          correct: 0,
+          explanation: "'Waste' is an uncountable noun, so we use 'some' rather than 'a' or 'many'."
+        },
+        {
+          q: "It ______________ two hours to drive to the main assembly plant, and the product presentation itself ______________ three hours.",
+          options: ["lasts / takes", "takes / lasts", "takes / takes"],
+          correct: 1,
+          explanation: "Use 'It takes [time] to do something' for travel or task duration, and '[An event] lasts [time]' for how long an event runs."
+        },
+        {
+          q: "We are behind schedule on the chassis assembly. We ______________ call the supplier immediately to check the delivery time.",
+          options: ["had better", "would mind", "ought"],
+          correct: 0,
+          explanation: "'Had better' + bare infinitive ('call') gives strong, urgent advice when delay has consequences. ('Ought' requires 'to')."
+        },
+        {
+          q: "______________ sending over the updated technical drawings before our meeting?",
+          options: ["Do you want me", "Would you mind", "Can I suggest"],
+          correct: 1,
+          explanation: "'Would you mind + -ing...?' is a polite request asking someone else to complete an action."
+        },
+        {
+          q: "Our heavy lifter is leaking hydraulic fluid. We can’t fix it in-house, so we’re going to ______________ by an external specialist.",
+          options: ["have it done", "make it do", "have done it"],
+          correct: 0,
+          explanation: "Use the causative structure 'have + object + past participle' ('have it done') when arranging for an external specialist to do a job."
+        },
+        {
+          q: "______________ redistributing the workload across the team until the rush is over?",
+          options: ["Ought we", "Can I suggest", "Had we better"],
+          correct: 1,
+          explanation: "'Can I suggest + -ing...?' is a clear, diplomatic way to propose a solution during a team meeting."
+        }
+      ],
+      p3a: [
+        {
+          active: "Robots weld the main chassis frame on the assembly line.",
+          prefix: "The main chassis frame",
+          suffix: ".",
+          accepted: [
+            "is welded on the assembly line",
+            "is welded by robots on the assembly line",
+            "is welded on the assembly line by robots"
+          ],
+          model: "is welded (by robots) on the assembly line"
+        },
+        {
+          active: "Operators pour cooling liquid into the system before testing the engine.",
+          prefix: "Cooling liquid",
+          suffix: ".",
+          accepted: [
+            "is poured into the system before testing the engine",
+            "is poured by operators into the system before testing the engine",
+            "is poured into the system by operators before testing the engine"
+          ],
+          model: "is poured into the system before testing the engine"
+        },
+        {
+          active: "Overhead conveyors carry the electronic components around the plant.",
+          prefix: "The electronic components",
+          suffix: ".",
+          accepted: [
+            "are carried around the plant",
+            "are carried around the plant by overhead conveyors",
+            "are carried by overhead conveyors around the plant"
+          ],
+          model: "are carried around the plant (by overhead conveyors)"
+        },
+        {
+          active: "Question: How often do they inspect the hydraulic struts?",
+          prefix: "How often",
+          suffix: "?",
+          accepted: [
+            "are the hydraulic struts inspected",
+            "are hydraulic struts inspected"
+          ],
+          model: "are the hydraulic struts inspected"
+        },
+        {
+          active: "Question: Where do they store the spare drive shafts?",
+          prefix: "Where",
+          suffix: "?",
+          accepted: [
+            "are the spare drive shafts stored",
+            "are spare drive shafts stored"
+          ],
+          model: "are the spare drive shafts stored"
+        },
+        {
+          active: "Question: Did the team test the water sealing yesterday?",
+          prefix: "Was",
+          suffix: "?",
+          accepted: [
+            "the water sealing tested yesterday",
+            "the water sealing tested by the team yesterday",
+            "the water sealing tested yesterday by the team"
+          ],
+          model: "the water sealing tested yesterday"
+        }
+      ],
+      p3b: [
+        {
+          item: "Passenger Information Display (PID)",
+          starter: "A PID is used",
+          keywords: ["passenger", "destination", "route", "stop", "display", "show", "inform", "info"],
+          model: "A PID is used to show passengers the destination and next stops (or: for displaying route information)."
+        },
+        {
+          item: "Rubber water sealing",
+          starter: "Rubber water sealing is used",
+          keywords: ["water", "rain", "moisture", "leak", "prevent", "stop", "keep", "protect", "cabin", "seal"],
+          model: "Rubber water sealing is used to prevent water from entering the cabin (or: for keeping moisture out)."
+        },
+        {
+          item: "High-voltage charging station",
+          starter: "A high-voltage charging station is used",
+          keywords: ["charge", "charging", "recharge", "recharging", "battery", "batteries", "bus", "vehicle", "power"],
+          model: "A high-voltage charging station is used to recharge electric vehicles (or: for charging the vehicle batteries)."
+        },
+        {
+          item: "Diesel particulate filter",
+          starter: "A diesel particulate filter is used",
+          keywords: ["particle", "particles", "trap", "trapping", "reduce", "reducing", "filter", "filtering", "exhaust", "emission", "emissions", "pollution"],
+          model: "A diesel particulate filter is used to trap fine particles from exhaust gases (or: for reducing diesel emissions)."
+        }
+      ],
+      p4a: [
+        {
+          figure: "17.00",
+          context: "Formal schedule / timetable time",
+          spoken: "seventeen hundred hours"
+        },
+        {
+          figure: "$1.25",
+          context: "Unit price",
+          spoken: "one dollar twenty-five"
+        },
+        {
+          figure: "The 1930s",
+          context: "Historical decade",
+          spoken: "the nineteen thirties"
+        },
+        {
+          figure: "2.5 m³",
+          context: "Tank capacity / volume",
+          spoken: "two and a half cubic metres"
+        },
+        {
+          figure: "500,000 km",
+          context: "Fleet distance (use 'half a...')",
+          spoken: "half a million kilometres"
+        },
+        {
+          figure: "10¹²",
+          context: "Scientific notation / power",
+          spoken: "ten to the power of twelve"
+        }
+      ],
+      p4b: [
+        { word: "islands", clue: "Silent 's' (/EYE-lundz/)" },
+        { word: "roughly", clue: "Sounds like /ruff-lee/" },
+        { word: "diesel", clue: "Sounds like /DEE-zel/" },
+        { word: "through", clue: "Sounds like /threw/" },
+        { word: "ought", clue: "Sounds like /ort/" },
+        { word: "maintenance", clue: "Stress on 1st syllable (/MAIN-te-nens/)" },
+        { word: "robots", clue: "Long /O/ (/ROW-bots/)" },
+        { word: "guides", clue: "Silent 'u' (/GAIDZ/)" },
+        { word: "fluid", clue: "Two syllables (/FLEW-id/)" }
+      ],
+      p5Criteria: [
+        "Presented at least two vehicle features using 'used to + infinitive' or 'used for + -ing'.",
+        "Compared electric/hybrid and diesel models using accurate comparatives (e.g., 'twice as... as', 'less', 'more efficient').",
+        "Explained schedule pressure using workshop vocabulary ('bring forward', 'tight schedule', 'downtime', 'stocktaking').",
+        "Gave team advice or made a suggestion using 'had better', 'ought to', or 'Can I suggest + -ing'.",
+        "Used the causative structure 'have it done' to describe outsourcing a technical task."
+      ]
+    };
+
+    /* ==========================================================================
+       STATE MANAGEMENT
+       ========================================================================== */
+    const state = {
+      p1aScore: 0, p1aDone: 0, p1aFirstTry: {}, p1aSelects: [],
+      p1bScore: 0, p1bDone: 0, p1bFirstTry: {}, p1bSelects: [], selectedChip: null,
+      p2Score: 0, p2Done: 0,
+      p3aScore: 0, p3aDone: 0,
+      p3bScore: 0, p3bDone: 0,
+      p4aScore: 0,
+      p4bScore: 0, p4bDone: 0, p4bFirstTry: {},
+      p5Score: 0
+    };
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function speak(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-GB";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function updateDashboard() {
+      const p1 = state.p1aScore + state.p1bScore;
+      const p2 = state.p2Score;
+      const p3 = state.p3aScore + state.p3bScore;
+      const p4 = state.p4aScore + state.p4bScore;
+      const p5 = state.p5Score;
+
+      const totalScore = p1 + p2 + p3 + p4 + p5;
+      const totalDone = state.p1aDone + state.p1bDone + state.p2Done + state.p3aDone + state.p3bDone + state.p4aScore + state.p4bDone + state.p5Score;
+      const maxTotal = 53;
+
+      const overallPct = Math.round((totalScore / maxTotal) * 100);
+      const progressPct = Math.round((totalDone / maxTotal) * 100);
+
+      document.getElementById("hdr-score").textContent = `${totalScore} / ${maxTotal}`;
+      document.getElementById("hdr-pct").textContent = `${overallPct}%`;
+      document.getElementById("hdr-progress").style.width = `${progressPct}%`;
+
+      document.getElementById("score-p1").textContent = `${p1} / 13 pts`;
+      document.getElementById("score-p2").textContent = `${p2} / 10 pts`;
+      document.getElementById("score-p3").textContent = `${p3} / 10 pts`;
+      document.getElementById("score-p4").textContent = `${p4} / 15 pts`;
+      document.getElementById("score-p5").textContent = `${p5} / 5 pts`;
+
+      document.getElementById("sum-score").textContent = `${totalScore} / ${maxTotal} pts (${overallPct}%)`;
+      document.getElementById("bd-p1").textContent = `${p1} / 13`;
+      document.getElementById("bd-p2").textContent = `${p2} / 10`;
+      document.getElementById("bd-p3").textContent = `${p3} / 10`;
+      document.getElementById("bd-p4").textContent = `${p4} / 15`;
+      document.getElementById("bd-p5").textContent = `${p5} / 5`;
+
+      document.getElementById("bar-p1").style.width = `${(p1 / 13) * 100}%`;
+      document.getElementById("bar-p2").style.width = `${(p2 / 10) * 100}%`;
+      document.getElementById("bar-p3").style.width = `${(p3 / 10) * 100}%`;
+      document.getElementById("bar-p4").style.width = `${(p4 / 15) * 100}%`;
+      document.getElementById("bar-p5").style.width = `${(p5 / 5) * 100}%`;
+
+      const badge = document.getElementById("sum-badge");
+      const advice = document.getElementById("workshop-advice");
+
+      if (totalDone === 0) {
+        badge.textContent = "CEFR B1 • Ready to Begin";
+        advice.textContent = "Work through Parts 1–5 above. Every exercise provides instant explanations and tracks group or individual progress automatically.";
+      } else if (overallPct >= 85) {
+        badge.textContent = "CEFR B1+ / B2 Ready • Strong Mastery";
+        advice.textContent = "Excellent command of technical vocabulary, passive procedures, and workplace grammar! Strong readiness for professional English communication and certification.";
+      } else if (overallPct >= 65) {
+        badge.textContent = "CEFR B1 • Solid Foundation";
+        advice.textContent = "Strong B1 performance across technical and operational scenarios. Review passive question word order (Part 3A) and uncountable nouns ('less traffic', 'some waste') during the group debrief.";
+      } else {
+        badge.textContent = "CEFR B1 • Consolidation Mode";
+        advice.textContent = "Good progress! Use the Group Review / Answer Key toggle at the top to discuss any challenging items—especially passive verb forms, 'since vs. for', and technical pronunciation.";
+      }
+    }
+
+    /* ==========================================================================
+       RENDER PART 1A & 1B
+       ========================================================================== */
+    function renderPart1() {
+      const p1aEl = document.getElementById("p1a-container");
+      p1aEl.innerHTML = "";
+      state.p1aSelects = [];
+      const shuffledDefs = shuffle(DATA.p1a);
+
+      DATA.p1a.forEach((item) => {
+        state.p1aFirstTry[item.id] = true;
+        const row = document.createElement("div");
+        row.className = "match-row";
+
+        const termDiv = document.createElement("div");
+        termDiv.className = "match-term";
+        termDiv.textContent = item.term;
+
+        const ctrlDiv = document.createElement("div");
+        ctrlDiv.className = "match-control";
+
+        const sel = document.createElement("select");
+        sel.className = "styled-select";
+        sel.setAttribute("aria-label", `Definition for ${item.term}`);
+
+        const defaultOpt = document.createElement("option");
+        defaultOpt.value = "";
+        defaultOpt.textContent = "— Select matching definition —";
+        sel.appendChild(defaultOpt);
+
+        shuffledDefs.forEach((d, idx) => {
+          const opt = document.createElement("option");
+          opt.value = d.id;
+          opt.textContent = `${String.fromCharCode(65 + idx)}. ${d.def}`;
+          sel.appendChild(opt);
+        });
+
+        const msg = document.createElement("div");
+        msg.className = "inline-msg";
+
+        function evaluate1A(showEmptyWarning = false) {
+          if (sel.disabled) return;
+          if (!sel.value) {
+            if (showEmptyWarning) {
+              msg.className = "inline-msg show err";
+              msg.textContent = "Please select a definition from the dropdown.";
+            }
+            return;
+          }
+          if (sel.value === item.id) {
+            row.classList.remove("incorrect");
+            row.classList.add("correct");
+            sel.disabled = true;
+            const earned = state.p1aFirstTry[item.id] ? 1 : 0;
+            state.p1aScore += earned;
+            state.p1aDone += 1;
+            msg.className = "inline-msg show ok";
+            msg.textContent = earned ? "✓ Correct! (+1 pt)" : "✓ Correct on retry (0 pts — first-try scoring).";
+            updateDashboard();
+          } else {
+            state.p1aFirstTry[item.id] = false;
+            row.classList.remove("correct");
+            row.classList.add("incorrect");
+            msg.className = "inline-msg show err";
+            msg.textContent = "✗ Not quite — review the term and try another definition.";
+          }
+        }
+
+        sel.addEventListener("change", () => evaluate1A(false));
+        state.p1aSelects.push(() => evaluate1A(true));
+
+        ctrlDiv.appendChild(sel);
+        ctrlDiv.appendChild(msg);
+        row.appendChild(termDiv);
+        row.appendChild(ctrlDiv);
+        p1aEl.appendChild(row);
+      });
+
+      // 1B Word Bank
+      const bankEl = document.getElementById("word-bank");
+      bankEl.innerHTML = "";
+      DATA.p1bWords.forEach((w) => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "word-chip";
+        chip.textContent = w;
+        chip.dataset.word = w;
+        chip.addEventListener("click", () => {
+          if (chip.classList.contains("used")) return;
+          document.querySelectorAll(".word-chip").forEach(c => c.classList.remove("selected"));
+          if (state.selectedChip === w) {
+            state.selectedChip = null;
+          } else {
+            state.selectedChip = w;
+            chip.classList.add("selected");
+          }
+        });
+        bankEl.appendChild(chip);
+      });
+
+      // 1B Gap Items
+      const p1bEl = document.getElementById("p1b-container");
+      p1bEl.innerHTML = "";
+      state.p1bSelects = [];
+
+      DATA.p1b.forEach((g) => {
+        state.p1bFirstTry[g.id] = true;
+        const box = document.createElement("div");
+        box.className = "gap-item";
+
+        const sel = document.createElement("select");
+        sel.className = "gap-select";
+        sel.setAttribute("aria-label", `Gap for sentence ${g.id}`);
+
+        const defOpt = document.createElement("option");
+        defOpt.value = "";
+        defOpt.textContent = "[ choose ]";
+        sel.appendChild(defOpt);
+
+        DATA.p1bWords.forEach((w) => {
+          const opt = document.createElement("option");
+          opt.value = w;
+          opt.textContent = w;
+          sel.appendChild(opt);
+        });
+
+        const msg = document.createElement("div");
+        msg.className = "inline-msg";
+        msg.style.marginTop = "0.4rem";
+
+        function validateGap(chosenVal, showEmptyWarning = false) {
+          if (sel.disabled) return;
+          if (!chosenVal) {
+            if (showEmptyWarning) {
+              msg.className = "inline-msg show err";
+              msg.textContent = "Please choose an expression from the word bank or dropdown.";
+            }
+            return;
+          }
+          sel.value = chosenVal;
+          if (chosenVal === g.answer) {
+            box.classList.remove("incorrect");
+            box.classList.add("correct");
+            sel.disabled = true;
+            const earned = state.p1bFirstTry[g.id] ? 1 : 0;
+            state.p1bScore += earned;
+            state.p1bDone += 1;
+            const chip = document.querySelector(`.word-chip[data-word="${g.answer}"]`);
+            if (chip) {
+              chip.classList.remove("selected");
+              chip.classList.add("used");
+            }
+            state.selectedChip = null;
+            msg.className = "inline-msg show ok";
+            msg.textContent = `✓ Correct! ${g.note} (${earned ? "+1 pt" : "0 pts"})`;
+            updateDashboard();
+          } else {
+            state.p1bFirstTry[g.id] = false;
+            box.classList.remove("correct");
+            box.classList.add("incorrect");
+            msg.className = "inline-msg show err";
+            msg.textContent = "✗ Incorrect — check the sentence context and try again.";
+          }
+        }
+
+        box.addEventListener("click", (e) => {
+          if (e.target === sel || sel.disabled) return;
+          if (state.selectedChip) {
+            validateGap(state.selectedChip, false);
+          }
+        });
+
+        sel.addEventListener("change", () => validateGap(sel.value, false));
+        state.p1bSelects.push(() => validateGap(sel.value, true));
+
+        box.appendChild(document.createTextNode(g.before));
+        box.appendChild(sel);
+        box.appendChild(document.createTextNode(g.after));
+        box.appendChild(msg);
+        p1bEl.appendChild(box);
+      });
+    }
+
+    /* ==========================================================================
+       RENDER PART 2 (MCQ)
+       ========================================================================== */
+    function renderPart2() {
+      const container = document.getElementById("p2-container");
+      container.innerHTML = "";
+
+      DATA.p2.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "mcq-card";
+
+        const prompt = document.createElement("div");
+        prompt.className = "mcq-prompt";
+        prompt.innerHTML = `<span class="mcq-num">${idx + 1}</span> ${item.q}`;
+
+        const optsGrid = document.createElement("div");
+        optsGrid.className = "mcq-options";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-banner";
+
+        const buttons = [];
+        item.options.forEach((optText, oIdx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mcq-btn";
+          btn.textContent = `${String.fromCharCode(97 + oIdx)}) ${optText}`;
+          buttons.push(btn);
+
+          btn.addEventListener("click", () => {
+            buttons.forEach(b => (b.disabled = true));
+            state.p2Done += 1;
+            if (oIdx === item.correct) {
+              btn.classList.add("chosen-correct");
+              state.p2Score += 1;
+              fb.className = "feedback-banner show ok";
+              fb.textContent = `✓ Correct! (+1 pt) — ${item.explanation}`;
+            } else {
+              btn.classList.add("chosen-wrong");
+              buttons[item.correct].classList.add("reveal-correct");
+              fb.className = "feedback-banner show err";
+              fb.textContent = `✗ Incorrect. ${item.explanation}`;
+            }
+            updateDashboard();
+          });
+
+          optsGrid.appendChild(btn);
+        });
+
+        card.appendChild(prompt);
+        card.appendChild(optsGrid);
+        card.appendChild(fb);
+        container.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       RENDER PART 3A & 3B
+       ========================================================================== */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[.,?!]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function renderPart3() {
+      const p3aEl = document.getElementById("p3a-container");
+      p3aEl.innerHTML = "";
+
+      DATA.p3a.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "transform-card";
+
+        const src = document.createElement("div");
+        src.className = "active-source";
+        src.innerHTML = `<strong>${idx + 1}. Active:</strong> ${item.active}`;
+
+        const line = document.createElement("div");
+        line.className = "prompt-line";
+        line.innerHTML = `<span>&rarr; ${item.prefix}</span>`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-input";
+        input.placeholder = "Type the passive completion here...";
+        input.setAttribute("aria-label", `Passive completion ${idx + 1}`);
+
+        const suffixSpan = document.createElement("span");
+        suffixSpan.textContent = item.suffix;
+
+        line.appendChild(input);
+        line.appendChild(suffixSpan);
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "btn-group";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-primary";
+        checkBtn.textContent = "Check Answer";
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.className = "btn btn-secondary";
+        revealBtn.textContent = "Reveal Model Answer";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-banner";
+
+        let resolved = false;
+
+        function evaluate3A() {
+          if (resolved) return;
+          const userVal = normalizeText(input.value);
+          if (!userVal) return;
+
+          const fullPrefix = normalizeText(item.prefix);
+          const acceptedFull = item.accepted.map(a => `${fullPrefix} ${a}`);
+          const isMatch = item.accepted.includes(userVal) || acceptedFull.includes(userVal);
+
+          if (isMatch) {
+            resolved = true;
+            input.disabled = true;
+            checkBtn.disabled = true;
+            revealBtn.disabled = true;
+            input.classList.remove("err");
+            input.classList.add("ok");
+            state.p3aScore += 1;
+            state.p3aDone += 1;
+            fb.className = "feedback-banner show ok";
+            fb.textContent = `✓ Spot on! (+1 pt) Model: "${item.prefix} ${item.model}${item.suffix}"`;
+            updateDashboard();
+          } else {
+            input.classList.remove("ok");
+            input.classList.add("err");
+            fb.className = "feedback-banner show err";
+            fb.textContent = "✗ Check your auxiliary verb ('is / are / was') and past participle, then try again or click Reveal.";
+          }
+        }
+
+        checkBtn.addEventListener("click", evaluate3A);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") evaluate3A();
+        });
+
+        revealBtn.addEventListener("click", () => {
+          if (resolved) return;
+          resolved = true;
+          input.value = item.model;
+          input.disabled = true;
+          checkBtn.disabled = true;
+          revealBtn.disabled = true;
+          input.classList.remove("err");
+          state.p3aDone += 1;
+          fb.className = "feedback-banner show err";
+          fb.textContent = `Model Answer (0 pts): "${item.prefix} ${item.model}${item.suffix}"`;
+          updateDashboard();
+        });
+
+        btnGroup.appendChild(checkBtn);
+        btnGroup.appendChild(revealBtn);
+
+        card.appendChild(src);
+        card.appendChild(line);
+        card.appendChild(btnGroup);
+        card.appendChild(fb);
+        p3aEl.appendChild(card);
+      });
+
+      // 3B
+      const p3bEl = document.getElementById("p3b-container");
+      p3bEl.innerHTML = "";
+
+      DATA.p3b.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "transform-card";
+
+        const title = document.createElement("div");
+        title.className = "active-source";
+        title.innerHTML = `<strong>${idx + 1}. Equipment / Component:</strong> <span style="color:#0f172a; font-weight:700;">${item.item}</span>`;
+
+        const line = document.createElement("div");
+        line.className = "prompt-line";
+        line.innerHTML = `<span>${item.starter}</span>`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.className = "text-input";
+        input.placeholder = "to + verb... OR for + verb-ing...";
+        input.setAttribute("aria-label", `Purpose of ${item.item}`);
+
+        line.appendChild(input);
+
+        const btnGroup = document.createElement("div");
+        btnGroup.className = "btn-group";
+
+        const checkBtn = document.createElement("button");
+        checkBtn.type = "button";
+        checkBtn.className = "btn btn-primary";
+        checkBtn.textContent = "Check Structure";
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.className = "btn btn-secondary";
+        revealBtn.textContent = "Show Sample Answer";
+
+        const fb = document.createElement("div");
+        fb.className = "feedback-banner";
+
+        let resolved = false;
+
+        function evaluate3B() {
+          if (resolved) return;
+          const raw = normalizeText(input.value);
+          if (!raw) return;
+
+          const hasGrammarPattern = /\bto\s+[a-z]{2,}\b/.test(raw) || /\bfor\s+[a-z]{2,}ing\b/.test(raw);
+          const hasKeyword = item.keywords.some(kw => raw.includes(kw));
+
+          if (hasGrammarPattern && hasKeyword) {
+            resolved = true;
+            input.disabled = true;
+            checkBtn.disabled = true;
+            revealBtn.disabled = true;
+            input.classList.remove("err");
+            input.classList.add("ok");
+            state.p3bScore += 1;
+            state.p3bDone += 1;
+            fb.className = "feedback-banner show ok";
+            fb.textContent = `✓ Great! (+1 pt) Sample: "${item.model}"`;
+            updateDashboard();
+          } else {
+            input.classList.add("err");
+            fb.className = "feedback-banner show err";
+            fb.textContent = "✗ Make sure you use 'to + base verb' (e.g., 'to show...') or 'for + -ing' (e.g., 'for showing...') and mention its technical purpose.";
+          }
+        }
+
+        checkBtn.addEventListener("click", evaluate3B);
+        input.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") evaluate3B();
+        });
+
+        revealBtn.addEventListener("click", () => {
+          if (resolved) return;
+          resolved = true;
+          input.disabled = true;
+          checkBtn.disabled = true;
+          revealBtn.disabled = true;
+          input.classList.remove("err");
+          state.p3bDone += 1;
+          fb.className = "feedback-banner show err";
+          fb.textContent = `Sample Answer (0 pts): "${item.model}"`;
+          updateDashboard();
+        });
+
+        btnGroup.appendChild(checkBtn);
+        btnGroup.appendChild(revealBtn);
+
+        card.appendChild(title);
+        card.appendChild(line);
+        card.appendChild(btnGroup);
+        card.appendChild(fb);
+        p3bEl.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       RENDER PART 4A & 4B
+       ========================================================================== */
+    function renderPart4() {
+      // 4A Interactive Spoken Cards
+      const p4aEl = document.getElementById("p4a-container");
+      p4aEl.innerHTML = "";
+
+      DATA.p4a.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "num-card";
+
+        const header = document.createElement("div");
+        header.className = "num-header";
+
+        const info = document.createElement("div");
+        info.innerHTML = `<div class="num-figure">${idx + 1}. ${item.figure}</div><div class="num-context">${item.context}</div>`;
+
+        const listenBtn = document.createElement("button");
+        listenBtn.type = "button";
+        listenBtn.className = "audio-btn";
+        listenBtn.innerHTML = "&#128266; Listen";
+        listenBtn.addEventListener("click", () => speak(item.spoken));
+
+        header.appendChild(info);
+        header.appendChild(listenBtn);
+
+        const spokenBox = document.createElement("div");
+        spokenBox.className = "spoken-reveal";
+        spokenBox.textContent = `"${item.spoken}"`;
+
+        const actions = document.createElement("div");
+        actions.className = "btn-group";
+        actions.style.marginTop = "0";
+
+        const revealBtn = document.createElement("button");
+        revealBtn.type = "button";
+        revealBtn.className = "btn btn-secondary";
+        revealBtn.textContent = "Reveal Spoken Form";
+        revealBtn.addEventListener("click", () => {
+          spokenBox.classList.toggle("show");
+          revealBtn.textContent = spokenBox.classList.contains("show") ? "Hide Spoken Form" : "Reveal Spoken Form";
+        });
+
+        const selfCheckBtn = document.createElement("button");
+        selfCheckBtn.type = "button";
+        selfCheckBtn.className = "btn btn-primary";
+        selfCheckBtn.textContent = "I said it right (+1 pt)";
+        let checked = false;
+
+        selfCheckBtn.addEventListener("click", () => {
+          checked = !checked;
+          if (checked) {
+            card.classList.add("checked-ok");
+            selfCheckBtn.classList.remove("btn-primary");
+            selfCheckBtn.classList.add("btn-teal");
+            selfCheckBtn.textContent = "✓ Checked (+1 pt)";
+            state.p4aScore += 1;
+          } else {
+            card.classList.remove("checked-ok");
+            selfCheckBtn.classList.remove("btn-teal");
+            selfCheckBtn.classList.add("btn-primary");
+            selfCheckBtn.textContent = "I said it right (+1 pt)";
+            state.p4aScore -= 1;
+          }
+          updateDashboard();
+        });
+
+        actions.appendChild(revealBtn);
+        actions.appendChild(selfCheckBtn);
+
+        card.appendChild(header);
+        card.appendChild(spokenBox);
+        card.appendChild(actions);
+        p4aEl.appendChild(card);
+      });
+
+      // 4B Pronunciation Matching
+      const p4bEl = document.getElementById("p4b-container");
+      p4bEl.innerHTML = "";
+      const shuffledClues = shuffle(DATA.p4b);
+
+      DATA.p4b.forEach((item) => {
+        state.p4bFirstTry[item.word] = true;
+        const card = document.createElement("div");
+        card.className = "pron-card";
+
+        const top = document.createElement("div");
+        top.className = "pron-top";
+
+        const wordEl = document.createElement("span");
+        wordEl.className = "pron-word";
+        wordEl.textContent = item.word;
+
+        const audioBtn = document.createElement("button");
+        audioBtn.type = "button";
+        audioBtn.className = "audio-btn";
+        audioBtn.innerHTML = "&#128266; Listen";
+        audioBtn.addEventListener("click", () => speak(item.word));
+
+        top.appendChild(wordEl);
+        top.appendChild(audioBtn);
+
+        const sel = document.createElement("select");
+        sel.className = "styled-select";
+        sel.setAttribute("aria-label", `Pronunciation rule for ${item.word}`);
+
+        const defOpt = document.createElement("option");
+        defOpt.value = "";
+        defOpt.textContent = "— Match pronunciation tip —";
+        sel.appendChild(defOpt);
+
+        shuffledClues.forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c.word;
+          opt.textContent = c.clue;
+          sel.appendChild(opt);
+        });
+
+        const msg = document.createElement("div");
+        msg.className = "inline-msg";
+
+        sel.addEventListener("change", () => {
+          if (!sel.value) return;
+          if (sel.value === item.word) {
+            card.classList.remove("incorrect");
+            card.classList.add("correct");
+            sel.disabled = true;
+            const earned = state.p4bFirstTry[item.word] ? 1 : 0;
+            state.p4bScore += earned;
+            state.p4bDone += 1;
+            msg.className = "inline-msg show ok";
+            msg.textContent = earned ? "✓ Matched! (+1 pt)" : "✓ Matched on retry (0 pts)";
+            updateDashboard();
+          } else {
+            state.p4bFirstTry[item.word] = false;
+            card.classList.remove("correct");
+            card.classList.add("incorrect");
+            msg.className = "inline-msg show err";
+            msg.textContent = "✗ Listen again and check the vowel or silent-letter clue.";
+          }
+        });
+
+        card.appendChild(top);
+        card.appendChild(sel);
+        card.appendChild(msg);
+        p4bEl.appendChild(card);
+      });
+    }
+
+    /* ==========================================================================
+       RENDER PART 5 (5:00 / 8:00 TIMER & GROUP CHECKLIST)
+       ========================================================================== */
+    let timerDuration = 300;
+    let timerSeconds = 300;
+    let timerInterval = null;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function setTimerMode(seconds) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerDuration = seconds;
+      timerSeconds = seconds;
+      document.getElementById("timer-display").textContent = formatTime(timerSeconds);
+    }
+
+    function setupTimer() {
+      const display = document.getElementById("timer-display");
+      document.getElementById("timer-mode-5").addEventListener("click", () => setTimerMode(300));
+      document.getElementById("timer-mode-8").addEventListener("click", () => setTimerMode(480));
+
+      document.getElementById("timer-start").addEventListener("click", () => {
+        if (timerInterval) return;
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds -= 1;
+            display.textContent = formatTime(timerSeconds);
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            display.textContent = "00:00 — Time!";
+          }
+        }, 1000);
+      });
+
+      document.getElementById("timer-pause").addEventListener("click", () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      });
+
+      document.getElementById("timer-reset").addEventListener("click", () => {
+        setTimerMode(timerDuration);
+      });
+    }
+
+    function renderPart5() {
+      const listEl = document.getElementById("p5-checklist");
+      listEl.innerHTML = "";
+
+      DATA.p5Criteria.forEach((text, idx) => {
+        const label = document.createElement("label");
+        label.className = "check-row";
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.id = `p5-cb-${idx}`;
+
+        cb.addEventListener("change", () => {
+          if (cb.checked) {
+            label.classList.add("checked");
+          } else {
+            label.classList.remove("checked");
+          }
+          state.p5Score = document.querySelectorAll("#p5-checklist input:checked").length;
+          updateDashboard();
+        });
+
+        const span = document.createElement("span");
+        span.textContent = text;
+
+        label.appendChild(cb);
+        label.appendChild(span);
+        listEl.appendChild(label);
+      });
+    }
+
+    /* ==========================================================================
+       RESET & INITIALIZATION
+       ========================================================================== */
+    function resetAll() {
+      state.p1aScore = 0; state.p1aDone = 0; state.p1aFirstTry = {};
+      state.p1bScore = 0; state.p1bDone = 0; state.p1bFirstTry = {}; state.selectedChip = null;
+      state.p2Score = 0; state.p2Done = 0;
+      state.p3aScore = 0; state.p3aDone = 0;
+      state.p3bScore = 0; state.p3bDone = 0;
+      state.p4aScore = 0;
+      state.p4bScore = 0; state.p4bDone = 0; state.p4bFirstTry = {};
+      state.p5Score = 0;
+
+      document.getElementById("participant-input").value = "";
+      document.getElementById("date-input").value = "";
+      document.getElementById("speaking-notes").value = "";
+      setTimerMode(300);
+
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      renderPart4();
+      renderPart5();
+      updateDashboard();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      renderPart4();
+      renderPart5();
+      setupTimer();
+      updateDashboard();
+
+      // Check Part 1 Button
+      document.getElementById("check-p1-btn").addEventListener("click", () => {
+        state.p1aSelects.forEach(fn => fn());
+        state.p1bSelects.forEach(fn => fn());
+      });
+
+      // Group Review / Answer Key Toggle
+      const akDrawer = document.getElementById("answer-key-drawer");
+      const toggleAkBtn = document.getElementById("toggle-ak-btn");
+      const closeAkBtn = document.getElementById("close-ak-btn");
+
+      toggleAkBtn.addEventListener("click", () => {
+        const isOpen = akDrawer.classList.toggle("open");
+        toggleAkBtn.classList.toggle("active", isOpen);
+      });
+
+      closeAkBtn.addEventListener("click", () => {
+        akDrawer.classList.remove("open");
+        toggleAkBtn.classList.remove("active");
+      });
+
+      // Reset Modal Controls
+      const modal = document.getElementById("reset-modal");
+      document.getElementById("open-reset-modal").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("open-reset-modal-bottom").addEventListener("click", () => modal.classList.add("open"));
+      document.getElementById("cancel-reset").addEventListener("click", () => modal.classList.remove("open"));
+      document.getElementById("confirm-reset").addEventListener("click", () => {
+        modal.classList.remove("open");
+        resetAll();
+      });
+    });
+  </script>
+</body>
+</html>
