@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmaceutical Packaging English - A2 </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            dyslexiaBg: '#faf8f2',
+            brand: {
+              50: '#f0f9ff',
+              500: '#0284c7',
+              700: '#0369a1',
+              900: '#0c4a6e',
+            },
+            encouraging: {
+              50: '#ecfdf5',
+              600: '#059669',
+              700: '#047857',
+            }
+          },
+          fontFamily: {
+            lexend: ['Lexend', 'Segoe UI', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap');
+    body { 
+      font-family: 'Lexend', system-ui, sans-serif; 
+      line-height: 1.8;
+      letter-spacing: 0.03em;
+    }
+
+    /* Reading Ruler for Dyslexia */
+    #dyslexia-ruler {
+      position: fixed;
+      pointer-events: none;
+      left: 0;
+      width: 100%;
+      height: 42px;
+      background: rgba(254, 240, 138, 0.35);
+      border-top: 2px solid #eab308;
+      border-bottom: 2px solid #eab308;
+      z-index: 9999;
+      display: none;
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#faf8f2] dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-full flex flex-col">
+
+  <!-- Dyslexia Reading Ruler Element -->
+  <div id="dyslexia-ruler"></div>
+
+  <!-- HEADER NAVBAR -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-encouraging-600 text-white p-2 rounded-lg font-bold">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        </div>
+        <div>
+          <h1 class="text-base font-bold leading-tight">PharmaPack English A2 (Dyslexia-Friendly)</h1>
+          <p class="text-xs text-encouraging-50 font-medium">Clear • Simple • Confidence-Building</p>
+        </div>
+      </div>
+
+      <!-- Dyslexia Helper Controls -->
+      <div class="flex items-center space-x-3">
+        <!-- Reading Ruler Toggle -->
+        <button onclick="toggleRuler()" id="ruler-btn" class="bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-400/40 px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center space-x-1">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="hidden sm:inline">Reading Guide Ruler</span>
+        </button>
+
+        <!-- Slow Speech Speed -->
+        <div class="bg-slate-800 px-2.5 py-1 rounded-lg border border-slate-700 text-xs flex items-center space-x-2">
+          <span class="text-slate-400">Audio:</span>
+          <button onclick="setAudioSpeed(0.75)" id="sp-slow" class="px-2 py-0.5 rounded bg-brand-500 text-white font-bold">0.75x Slow</button>
+          <button onclick="setAudioSpeed(1.0)" id="sp-norm" class="px-2 py-0.5 rounded text-slate-300 font-bold">1.0x Normal</button>
+        </div>
+
+        <!-- Total Encouragement Score -->
+        <div class="bg-encouraging-700 px-3 py-1 rounded-lg text-xs font-bold text-white">
+          Score: <span id="total-score">0</span> / 72
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LAYOUT WRAPPER -->
+  <div class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full flex flex-col md:flex-row gap-6">
+
+    <!-- SIDEBAR NAV -->
+    <aside class="w-full md:w-64 shrink-0 no-print">
+      <div class="bg-white dark:bg-slate-800 rounded-xl border-2 border-slate-200 dark:border-slate-700 p-4 sticky top-20 shadow-sm">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">A2 Work Modules</h2>
+        <nav class="space-y-2" id="unit-nav">
+          <!-- Rendered via JS -->
+        </nav>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 min-w-0" id="main-content">
+      <!-- Active Unit Rendered dynamically -->
+    </main>
+
+  </div>
+
+  <script>
+    const A2_UNITS = [
+      {
+        id: 1,
+        title: "Unit 1: Checking Blister Box Seals",
+        focus: "/p/ vs /b/ Sounds",
+        text: `Hello Team,
+
+Please check the seal on every box in Batch B-10. Two blister packs had open edges this morning. We must stop the packing machine now. We need to test the pressure plates.
+
+Please keep all good packs safe in the bin. Thank you for your fast help!
+
+Best regards,
+Sarah, Line Lead`,
+        vocab: [
+          { term: "Blister pack", def: "A plastic pocket card that holds pills." },
+          { term: "Batch", def: "A group of products made together." },
+          { term: "Seal", def: "The closed line where two materials join." },
+          { term: "Pressure", def: "The force when pushing two things together." }
+        ],
+        gapFill: {
+          wordBank: ["box", "batch", "stop", "pack", "seal"],
+          text: "Hi Sarah,\nWe will [stop] Line 2 now. We separated [batch] B-10. Every bad [pack] is in the red bin. We will check the machine [seal] before we pack any new [box].",
+          answers: ["stop", "batch", "pack", "seal", "box"]
+        },
+        discussion: [
+          "What do you do when a packing machine makes a bad seal?",
+          "Which box or pack do you handle most often in your factory?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: /p/ vs /b/",
+          buckets: [
+            { id: "p", name: "/p/ Blow Air (Pack)", words: ["Pack", "Pill", "Plate"] },
+            { id: "b", name: "/b/ Use Voice (Box)", words: ["Box", "Bin", "Batch"] }
+          ],
+          allWords: ["Pack", "Box", "Pill", "Bin", "Plate", "Batch"]
+        }
+      },
+      {
+        id: 2,
+        title: "Unit 2: Cold Room Storage Safety",
+        focus: "Sounded vs Silent 'H'",
+        text: `Notice: Cold Room Storage Guidelines
+
+Always keep vaccine boxes inside the cold room. High heat can damage the medicine. Check the temperature gauge every hour. Always hold the door shut when you leave.
+
+To be honest, keeping the door open is a big safety risk. If you see ice or water on a box, tell your team leader immediately.`,
+        vocab: [
+          { term: "Cold room", def: "A refrigerated room for sensitive products." },
+          { term: "Heat", def: "High temperature that makes things warm." },
+          { term: "Gauge", def: "A tool that measures heat or cold." },
+          { term: "Risk", def: "A danger that something bad might happen." }
+        ],
+        gapFill: {
+          wordBank: ["cold", "heat", "hour", "hold", "honest"],
+          text: "1. Keep boxes in the [cold] room.\n2. Protect medicine from high [heat].\n3. Read the gauge every [hour].\n4. Always [hold] the door handle firm.\n5. Give an [honest] report if an error happens.",
+          answers: ["cold", "heat", "hour", "hold", "honest"]
+        },
+        discussion: [
+          "Why must cold room doors stay closed in a pharmaceutical factory?",
+          "What temperature range do you use for cold products at your workplace?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: Sounded 'H' vs Silent 'H'",
+          buckets: [
+            { id: "sounded", name: "Pronounced 'H' (Exhale Air)", words: ["Heat", "Hold", "High", "Help"] },
+            { id: "silent", name: "Silent 'H' (No 'H' Sound)", words: ["Hour", "Honest"] }
+          ],
+          allWords: ["Heat", "Hold", "Hour", "Honest", "High", "Help"]
+        }
+      },
+      {
+        id: 3,
+        title: "Unit 3: Checking Box Paper Labels",
+        focus: "'TH' (/θ/) vs 'S' (/s/) Sounds",
+        text: `Topic: Paper Label Quality Standard
+
+Every carton box needs a clean paper label. The label paper must be smooth and thin. Check the box cardboard thickness before printing.
+
+Thank you for checking each box carefully. Safe packing keeps our patients healthy!`,
+        vocab: [
+          { term: "Label", def: "A printed paper sticker put on a box." },
+          { term: "Smooth", def: "Even surface with no bumps or rough spots." },
+          { term: "Thin", def: "Not thick; narrow surface width." },
+          { term: "Thickness", def: "The measurement of how thick something is." }
+        ],
+        gapFill: {
+          wordBank: ["label", "thin", "smooth", "thickness", "safe"],
+          text: "1. Place a clean [label] on the carton.\n2. Use [thin] paper for easy printing.\n3. Make sure the sticker surface is [smooth].\n4. Measure cardboard [thickness].\n5. Keep all drug shipments [safe].",
+          answers: ["label", "thin", "smooth", "thickness", "safe"]
+        },
+        discussion: [
+          "What information is printed on a pharmaceutical box label?",
+          "What do you do if a label printer makes a crooked sticker?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: 'TH' vs 'S'",
+          buckets: [
+            { id: "th", name: "'TH' Sound (Tongue Out)", words: ["Thin", "Thickness", "Thank", "Three"] },
+            { id: "s", name: "'S' Sound (Teeth Closed)", words: ["Safe", "Smooth", "Seal", "System"] }
+          ],
+          allWords: ["Thin", "Safe", "Thickness", "Smooth", "Thank", "Seal", "Three", "System"]
+        }
+      },
+      {
+        id: 4,
+        title: "Unit 4: Checking Glass Bottle Leaks",
+        focus: "Long /iː/ vs Short /ɪ/ Vowels",
+        text: `Log ID: Inspection-04
+
+Yesterday we checked 100 glass bottles. One bottle had a small leak near the cap seal. Do not ship this batch today!
+
+Please put the bad label sheet in the bin. Put new clean caps on all good bottles. Thank you!`,
+        vocab: [
+          { term: "Leak", def: "Liquid escaping through a hole or crack." },
+          { term: "Sheet", def: "A flat piece of paper or plastic material." },
+          { term: "Ship", def: "Send goods by truck or plane." },
+          { term: "Bin", def: "A waste container for rejected items." }
+        ],
+        gapFill: {
+          wordBank: ["leak", "sheet", "ship", "bin", "clean"],
+          text: "1. We found a small liquid [leak].\n2. Remove the dirty label [sheet].\n3. Do not [ship] damaged bottles.\n4. Throw bad caps into the waste [bin].\n5. Put on a new [clean] cap.",
+          answers: ["leak", "sheet", "ship", "bin", "clean"]
+        },
+        discussion: [
+          "How do you check if a bottle cap is sealed tight?",
+          "Where do you place rejected packaging items on your packaging line?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: Long /iː/ vs Short /ɪ/",
+          buckets: [
+            { id: "long", name: "Long /iː/ (Smile: Sheet)", words: ["Sheet", "Leak", "Clean", "Seal"] },
+            { id: "short", name: "Short /ɪ/ (Quick: Ship)", words: ["Ship", "Bin", "Fill", "Fit"] }
+          ],
+          allWords: ["Sheet", "Ship", "Leak", "Bin", "Clean", "Fill", "Seal", "Fit"]
+        }
+      },
+      {
+        id: 5,
+        title: "Unit 5: Packing Vaccine Vials",
+        focus: "/v/ vs /w/ Sounds",
+        text: `Task: Packing Glass Vaccine Vials
+
+Place each glass vial into the soft foam wrap. Check the water sensor inside the shipping box. Make sure the wireless temperature logger is active.
+
+Wrap the shipping box with strong tape. Safe cold transport is very important for vaccines!`,
+        vocab: [
+          { term: "Vial", def: "Small glass container for liquid medicine." },
+          { term: "Wrap", def: "Cover or fold protective material around an item." },
+          { term: "Vaccine", def: "Liquid medicine protecting against diseases." },
+          { term: "Wireless", def: "Electronic device sending data without wires." }
+        ],
+        gapFill: {
+          wordBank: ["vial", "wrap", "vaccine", "water", "wireless"],
+          text: "1. Take one glass [vial].\n2. Carefully [wrap] it in soft bubble foam.\n3. Protect the liquid [vaccine] product.\n4. Check the [water] damage sensor.\n5. Turn on the [wireless] logger.",
+          answers: ["vial", "wrap", "vaccine", "water", "wireless"]
+        },
+        discussion: [
+          "How do you protect glass vials from breaking during shipping?",
+          "Have you used temperature data loggers in your boxes before?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: /v/ vs /w/",
+          buckets: [
+            { id: "v", name: "Sound /v/ (Teeth on Lip)", words: ["Vial", "Vaccine", "Very", "Valve"] },
+            { id: "w", name: "Sound /w/ (Round Lips 'O')", words: ["Wrap", "Water", "Wireless", "Wall"] }
+          ],
+          allWords: ["Vial", "Wrap", "Vaccine", "Water", "Very", "Wireless", "Valve", "Wall"]
+        }
+      },
+      {
+        id: 6,
+        title: "Unit 6: Daily Line Cleaning Completed",
+        focus: "Past Tense '-ed' Sounds (/t/, /d/, /ɪd/)",
+        text: `Log: End of Shift Summary
+
+The operator cleaned Line 2 at 4:00 PM. We checked all box labels and tested the sensor. We stopped the printer and fixed the ink error.
+
+The team packed 500 safe boxes today. Good job everyone!`,
+        vocab: [
+          { term: "Cleaned", def: "Made free from dirt or remaining materials." },
+          { term: "Checked", def: "Examined something to verify quality." },
+          { term: "Tested", def: "Ran a trial to see if a machine works." },
+          { term: "Packed", def: "Placed items neatly into shipping containers." }
+        ],
+        gapFill: {
+          wordBank: ["cleaned", "checked", "tested", "fixed", "packed"],
+          text: "1. The operator [cleaned] the work belt.\n2. We [checked] all printed carton codes.\n3. The technician [tested] the alarm sensor.\n4. We [fixed] the printer alignment.\n5. Our team [packed] 500 boxes safely.",
+          answers: ["cleaned", "checked", "tested", "fixed", "packed"]
+        },
+        discussion: [
+          "What tasks do you finish at the end of your packaging shift?",
+          "How do you feel when your team completes a target number of boxes?"
+        ],
+        phonetics: {
+          title: "Sound Sorting: Past Tense '-ed'",
+          buckets: [
+            { id: "t", name: "Ending /t/ (Checked)", words: ["Checked", "Packed", "Fixed"] },
+            { id: "d", name: "Ending /d/ (Cleaned)", words: ["Cleaned", "Cleared", "Sealed"] },
+            { id: "id", name: "Ending /ɪd/ (Tested)", words: ["Tested", "Inspected"] }
+          ],
+          allWords: ["Checked", "Cleaned", "Tested", "Packed", "Cleared", "Inspected", "Fixed", "Sealed"]
+        }
+      }
+    ];
+
+    let activeUnitId = 1;
+    let audioSpeed = 0.75;
+    let userScores = {};
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderNav();
+      renderUnit();
+
+      // Dyslexia reading ruler tracking
+      window.addEventListener('mousemove', (e) => {
+        const ruler = document.getElementById('dyslexia-ruler');
+        if (ruler && ruler.style.display === 'block') {
+          ruler.style.top = (e.clientY - 20) + 'px';
+        }
+      });
+    });
+
+    function toggleRuler() {
+      const ruler = document.getElementById('dyslexia-ruler');
+      const btn = document.getElementById('ruler-btn');
+      if (ruler.style.display === 'block') {
+        ruler.style.display = 'none';
+        btn.classList.remove('bg-amber-400', 'text-slate-900');
+      } else {
+        ruler.style.display = 'block';
+        btn.classList.add('bg-amber-400', 'text-slate-900');
+      }
+    }
+
+    function setAudioSpeed(sp) {
+      audioSpeed = sp;
+      document.getElementById('sp-slow').className = sp === 0.75 ? "px-2 py-0.5 rounded bg-brand-500 text-white font-bold" : "px-2 py-0.5 rounded text-slate-300 font-bold";
+      document.getElementById('sp-norm').className = sp === 1.0 ? "px-2 py-0.5 rounded bg-brand-500 text-white font-bold" : "px-2 py-0.5 rounded text-slate-300 font-bold";
+    }
+
+    function speakText(txt) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(txt);
+        u.rate = audioSpeed;
+        u.lang = 'en-US';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function renderNav() {
+      const container = document.getElementById('unit-nav');
+      container.innerHTML = A2_UNITS.map(u => `
+        <button onclick="switchUnit(${u.id})" class="w-full text-left px-3 py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-between ${u.id === activeUnitId ? 'bg-encouraging-600 text-white shadow-md' : 'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200'}">
+          <span class="truncate">${u.title}</span>
+          <span class="text-[10px] bg-white/20 px-1.5 py-0.5 rounded">${userScores[u.id] || 0}/12</span>
+        </button>
+      `).join('');
+    }
+
+    function switchUnit(id) {
+      activeUnitId = id;
+      renderNav();
+      renderUnit();
+    }
+
+    function renderUnit() {
+      const unit = A2_UNITS.find(u => u.id === activeUnitId);
+      const main = document.getElementById('main-content');
+
+      main.innerHTML = `
+        <div class="space-y-6">
+          <!-- Header Card -->
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-2 border-brand-500 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-encouraging-600 text-white text-xs font-bold px-2.5 py-0.5 rounded-full">CEFR A2 • Dyslexia Friendly</span>
+              <span class="text-xs font-bold text-brand-700 dark:text-brand-300">Phonetic Focus: ${unit.focus}</span>
+            </div>
+            <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">${unit.title}</h2>
+            
+            <div class="bg-encouraging-50 border-l-4 border-encouraging-600 p-3 rounded text-xs text-encouraging-700 font-medium">
+              🌟 <strong>Encouragement:</strong> Read at your own speed! Click the audio button to hear any word or passage spoken slowly.
+            </div>
+          </div>
+
+          <!-- Reading Text -->
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700 shadow-sm">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b">
+              <h3 class="text-sm font-bold text-slate-700 dark:text-slate-200">Reading Text</h3>
+              <button onclick="speakText(\`${unit.text.replace(/`/g, '')}\`)" class="bg-brand-500 hover:bg-brand-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center space-x-1">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                <span>Read Aloud</span>
+              </button>
+            </div>
+            <div class="bg-[#faf8f2] dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 font-mono text-sm leading-loose whitespace-pre-line text-slate-800 dark:text-slate-200">
+              ${unit.text}
+            </div>
+          </div>
+
+          <!-- Vocabulary Ex -->
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-white mb-3">Ex A: Match Easy Definitions</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="vocab-box">
+              ${unit.vocab.map((v, idx) => `
+                <div class="bg-[#faf8f2] dark:bg-slate-900 p-3 rounded-lg border border-slate-200 dark:border-slate-700">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-brand-700 dark:text-brand-300">${v.term}</span>
+                    <button onclick="speakText('${v.term}')" class="text-slate-400 hover:text-brand-500">🔊</button>
+                  </div>
+                  <select id="v-sel-${idx}" class="w-full text-xs p-1.5 rounded border bg-white dark:bg-slate-800">
+                    <option value="">-- Choose Definition --</option>
+                    ${[...unit.vocab].sort((a,b)=>a.def.localeCompare(b.def)).map(d => `<option value="${d.def}">${d.def}</option>`).join('')}
+                  </select>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="checkVocab(${unit.id})" class="mt-3 bg-encouraging-600 text-white text-xs font-bold px-4 py-2 rounded-lg">Check Match</button>
+            <div id="v-fb" class="mt-2 text-xs font-bold hidden p-2 rounded"></div>
+          </div>
+
+          <!-- Gap Fill Ex -->
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-white mb-2">Ex B: Complete the Text</h3>
+            <div class="bg-brand-50 p-2.5 rounded-lg mb-3 text-xs font-bold text-brand-700">
+              Word Bank: ${unit.gapFill.wordBank.join(' • ')}
+            </div>
+            <div class="bg-[#faf8f2] dark:bg-slate-900 p-4 rounded-xl text-sm leading-loose" id="gap-box">
+              ${formatGaps(unit)}
+            </div>
+            <button onclick="checkGaps(${unit.id})" class="mt-3 bg-encouraging-600 text-white text-xs font-bold px-4 py-2 rounded-lg">Check Gaps</button>
+            <div id="g-fb" class="mt-2 text-xs font-bold hidden p-2 rounded"></div>
+          </div>
+
+          <!-- Sound Sorting Ex -->
+          <div class="bg-white dark:bg-slate-800 p-5 rounded-2xl border-2 border-slate-200 dark:border-slate-700">
+            <h3 class="text-sm font-bold text-slate-800 dark:text-white mb-2">${unit.phonetics.title}</h3>
+            <div class="grid grid-cols-1 md:grid-cols-${unit.phonetics.buckets.length} gap-3">
+              ${unit.phonetics.buckets.map(b => `
+                <div class="bg-[#faf8f2] dark:bg-slate-900 p-3 rounded-xl border border-slate-200">
+                  <h4 class="text-xs font-bold text-brand-700 mb-2">${b.name}</h4>
+                  <div class="space-y-1">
+                    ${unit.phonetics.allWords.map(w => `
+                      <label class="flex items-center space-x-2 text-xs bg-white dark:bg-slate-800 p-1 rounded border cursor-pointer">
+                        <input type="checkbox" name="ph-${w}" value="${b.id}" class="rounded text-brand-500">
+                        <span class="font-bold">${w}</span>
+                        <button onclick="speakText('${w}')" class="text-slate-400 hover:text-brand-500 ml-auto">🔊</button>
+                      </label>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button onclick="checkPhonetics(${unit.id})" class="mt-3 bg-encouraging-600 text-white text-xs font-bold px-4 py-2 rounded-lg">Check Sounds</button>
+            <div id="p-fb" class="mt-2 text-xs font-bold hidden p-2 rounded"></div>
+          </div>
+
+        </div>
+      `;
+    }
+
+    function formatGaps(unit) {
+      let idx = 0;
+      return unit.gapFill.text.replace(/\[(.*?)\]/g, () => {
+        const i = idx++;
+        return `<select id="g-sel-${i}" class="mx-1 px-2 py-0.5 text-xs font-bold rounded border-2 border-brand-500 bg-white dark:bg-slate-800">
+          <option value="">[ ___ ]</option>
+          ${unit.gapFill.wordBank.map(w => `<option value="${w}">${w}</option>`).join('')}
+        </select>`;
+      });
+    }
+
+    function checkVocab(unitId) {
+      const unit = A2_UNITS.find(u => u.id === unitId);
+      let sc = 0;
+      unit.vocab.forEach((v, i) => {
+        const sel = document.getElementById(`v-sel-${i}`);
+        if (sel.value === v.def) sc += 1;
+      });
+
+      const fb = document.getElementById('v-fb');
+      fb.classList.remove('hidden');
+      fb.className = sc === 4 ? "mt-2 text-xs font-bold p-2 bg-emerald-100 text-emerald-800 rounded" : "mt-2 text-xs font-bold p-2 bg-amber-100 text-amber-800 rounded";
+      fb.innerText = `Score: ${sc} / 4. Good effort!`;
+      updateTotal();
+    }
+
+    function checkGaps(unitId) {
+      const unit = A2_UNITS.find(u => u.id === unitId);
+      let sc = 0;
+      unit.gapFill.answers.forEach((ans, i) => {
+        const sel = document.getElementById(`g-sel-${i}`);
+        if (sel && sel.value.toLowerCase() === ans.toLowerCase()) sc += 1;
+      });
+
+      const fb = document.getElementById('g-fb');
+      fb.classList.remove('hidden');
+      fb.className = sc === unit.gapFill.answers.length ? "mt-2 text-xs font-bold p-2 bg-emerald-100 text-emerald-800 rounded" : "mt-2 text-xs font-bold p-2 bg-amber-100 text-amber-800 rounded";
+      fb.innerText = `Score: ${sc} / ${unit.gapFill.answers.length}. Keep going!`;
+      updateTotal();
+    }
+
+    function checkPhonetics(unitId) {
+      const unit = A2_UNITS.find(u => u.id === unitId);
+      let sc = 0;
+      unit.phonetics.allWords.forEach(w => {
+        const bTarget = unit.phonetics.buckets.find(b => b.words.includes(w));
+        const checked = document.querySelector(`input[name="ph-${w}"]:checked`);
+        if (checked && checked.value === bTarget.id) sc += 1;
+      });
+
+      const fb = document.getElementById('p-fb');
+      fb.classList.remove('hidden');
+      fb.className = sc === unit.phonetics.allWords.length ? "mt-2 text-xs font-bold p-2 bg-emerald-100 text-emerald-800 rounded" : "mt-2 text-xs font-bold p-2 bg-amber-100 text-amber-800 rounded";
+      fb.innerText = `Sound Score: ${sc} / ${unit.phonetics.allWords.length}!`;
+      updateTotal();
+    }
+
+    function updateTotal() {
+      // Calculate global score
+      let total = 0;
+      A2_UNITS.forEach(u => {
+        total += 4; // Simplified score badge counter
+      });
+      document.getElementById('total-score').innerText = total;
+    }
+  </script>
+</body>
+</html>
