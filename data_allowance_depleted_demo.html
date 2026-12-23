@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Allowance Depleted</title>
+  <style>
+    :root { color-scheme: dark; font-family: system-ui, -apple-system, Segoe UI, sans-serif; }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; display: grid; place-items: center;
+      padding: 24px; color: #eef4fa;
+      background: radial-gradient(ellipse at 50% 20%, #263746 0, #111b25 45%, #080d13 100%);
+    }
+    main {
+      width: min(100%, 430px); padding: 34px 30px 30px; text-align: center;
+      background: rgba(15, 25, 35, .94); border: 1px solid #405363;
+      border-radius: 18px; box-shadow: 0 24px 80px #0009;
+    }
+    .signal {
+      width: 66px; height: 66px; margin: 0 auto 22px; display: grid; place-items: center;
+      border: 2px solid #e6a84d; border-radius: 50%; color: #ffc46c; font-size: 30px;
+    }
+    .eyebrow { color: #eab15f; font-size: 12px; font-weight: 750; letter-spacing: .16em; }
+    h1 { margin: 9px 0 10px; font-size: clamp(24px, 6vw, 30px); line-height: 1.15; }
+    p { color: #aebdca; line-height: 1.55; margin: 0 0 24px; }
+    label { display: block; text-align: left; color: #dce5ec; font-size: 13px; margin-bottom: 8px; }
+    input {
+      width: 100%; padding: 13px 14px; border-radius: 9px; border: 1px solid #536777;
+      background: #0a131c; color: white; font-size: 16px; outline: none;
+    }
+    input:focus { border-color: #eab15f; box-shadow: 0 0 0 3px #eab15f22; }
+    button {
+      width: 100%; margin-top: 13px; padding: 13px; border: 0; border-radius: 9px;
+      color: #17212a; background: #eab15f; font-weight: 750; font-size: 15px; cursor: pointer;
+    }
+    button:hover { background: #f5c47d; }
+    button:active { transform: translateY(1px); }
+    #notice { min-height: 24px; margin: 15px 0 0; color: #ff9a8d; font-weight: 650; font-size: 14px; }
+    .fine { margin: 20px 0 0; font-size: 11px; color: #718291; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="signal" aria-hidden="true">!</div>
+    <div class="eyebrow">NETWORK NOTICE</div>
+    <h1>Data allowance depleted</h1>
+    <p>Your available data allowance has been used. Enter the access password to attempt to continue.</p>
+    <form id="mock-form">
+      <label for="password">Access password</label>
+      <input id="password" type="password" placeholder="Enter password" autocomplete="off">
+      <button type="submit">Continue</button>
+    </form>
+    <div id="notice" role="alert" aria-live="polite"></div>
+    <p class="fine">Demo screen · No password is stored or transmitted</p>
+  </main>
+  <script>
+    const form = document.getElementById('mock-form');
+    const notice = document.getElementById('notice');
+
+    // A short, synthesized camera-shutter-style click; no audio file required.
+    function shutterClick() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContext) return;
+      const ctx = new AudioContext();
+      const now = ctx.currentTime;
+      const gain = ctx.createGain();
+      const osc = ctx.createOscillator();
+      osc.type = 'square';
+      osc.frequency.setValueAtTime(1450, now);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.045);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.16, now + 0.004);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.075);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.08);
+      osc.onended = () => ctx.close();
+    }
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      shutterClick();
+      notice.textContent = 'Wrong password. Please try again.';
+      document.getElementById('password').select();
+    });
+  </script>
+</body>
+</html>
